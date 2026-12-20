@@ -1627,6 +1627,40 @@ dialog::backdrop,
     line-height: 1rem;
   }
 }
+.retrieval {
+  margin-top: 0.9rem;
+  border-bottom: 0;
+}
+.retrieval summary {
+  font-size: 0.9rem;
+  color: #5740bb;
+  padding: 0.6rem 0;
+}
+.retrieval summary .i {
+  margin-right: 0.35rem;
+  width: 1.04rem;
+}
+.retrieval table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+}
+.retrieval th,
+.retrieval td {
+  padding: 0.5rem 0.4rem;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+.retrieval th:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+.retrieval th small {
+  display: inline;
+  color: #5b44c8;
+}
 
 .report-view {
   display: grid;
@@ -2812,6 +2846,56 @@ function questionsFor(s) {
   if (prompts.length < 3) prompts.push("这份课件里最值得复习的知识点有哪些？");
   return prompts;
 }
+function evidenceView(s, trace) {
+  if (!trace) return "";
+  const method =
+    trace.method === "hybrid" ? "混合检索 · BM25 + E5" : "关键词检索 · BM25";
+  const used = trace.used || [];
+  const rows = (trace.ranking || [])
+    .filter((x) => used.includes(x.page))
+    .map((entry) => {
+      const state = entry.anchor ? " <small>指定页</small>" : "";
+      return (
+        '<tr><th scope="row">' +
+        esc(s.refs[entry.page]) +
+        state +
+        "</th><td>" +
+        (entry.bm25 ?? "—") +
+        "</td><td>" +
+        (entry.dense ?? "—") +
+        "</td></tr>"
+      );
+    })
+    .join("");
+  return (
+    '<details class="retrieval"><summary>' +
+    icon("ScanSearch") +
+    method +
+    (trace.cached ? " · 已复用" : "") +
+    "</summary>" +
+    (trace.cached
+      ? "<p>重复提问，复用了本课程已核验的回答。以下为原回答的检索记录。</p>"
+      : "") +
+    "<p>" +
+    (trace.translated
+      ? "已将中文问题改写为英文检索词，回答仍以原文为准。"
+      : "") +
+    (trace.expanded ? "第一轮证据不足，已扩大检索范围。" : "") +
+    "本次核对 " +
+    used.length +
+    " 页。" +
+    (trace.method === "hybrid"
+      ? "表中数字是两种检索方式各自的排名，越小越靠前。破折号表示没有关键词命中。"
+      : "语义模型暂不可用。") +
+    "</p>" +
+    (rows
+      ? "<table><thead><tr><th>资料页</th><th>关键词</th><th>语义</th></tr></thead><tbody>" +
+        rows +
+        "</tbody></table>"
+      : "") +
+    "</details>"
+  );
+}
 function answerCard(s, item, question = true) {
   return (
     '<article class="exchange">' +
@@ -2836,6 +2920,7 @@ function answerCard(s, item, question = true) {
           .join("") +
         "</div>"
       : "<small>未找到可核实的课件依据。</small>") +
+    evidenceView(s, item.trace) +
     "</div></article>"
   );
 }
