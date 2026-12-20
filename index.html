@@ -15,6 +15,8 @@
     
     
     
+    
+    
   <meta name="referrer" content="no-referrer"><style>* {
   box-sizing: border-box;
 }
@@ -976,6 +978,335 @@ dialog::backdrop,
   }
 }
 
+.access-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(360px, 1fr);
+  gap: 1.5rem;
+  min-height: calc(92vh - 74px);
+  align-content: center;
+  padding: 2.25rem 0;
+}
+.access-guest h1 {
+  font:
+    700 clamp(2rem, 3.6vw, 3.15rem) / 1.2 "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+  margin: 1.2rem 0 0.9rem;
+  letter-spacing: -0.035em;
+}
+.access-guest .cover {
+  width: 100%;
+}
+.access-guest p {
+  max-width: 63%;
+  color: #f5f3ff;
+  font-size: 1rem;
+}
+.access-guest .art {
+  top: 50%;
+  right: 9%;
+  margin-top: -18%;
+}
+.access-guest .white {
+  min-width: 8.75rem;
+}
+.access-account {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.5rem, 3vw, 2.35rem);
+}
+.access-account h2 {
+  font-size: 1.48rem;
+  letter-spacing: -0.02em;
+}
+.access-switch {
+  min-height: 42px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: #563cce;
+}
+.access-switch:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.access-intro {
+  font-size: 0.925rem;
+  margin: 0.25rem 0 1.4rem;
+  color: var(--muted);
+}
+.access-field + .access-field {
+  margin-top: 1rem;
+}
+.access-field label {
+  display: block;
+  margin-bottom: 0.36rem;
+  font-weight: 600;
+  font-size: 0.925rem;
+}
+.access-field input {
+  display: block;
+  background: #fcfcff;
+  width: 100%;
+  border: 1px solid #d9dceb;
+  border-radius: 11px;
+  min-height: 48px;
+  padding: 0.6rem 0.9rem;
+  font: inherit;
+  color: inherit;
+}
+.access-field input:focus {
+  outline: 3px solid #ebe8ff;
+  border-color: #8370ec;
+  background: white;
+}
+.access-field input::placeholder {
+  color: #787f95;
+}
+.access-field small {
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+}
+.access-secret {
+  position: relative;
+}
+.access-secret input {
+  padding-right: 3.1rem;
+}
+.access-reveal {
+  position: absolute;
+  right: 0.1rem;
+  top: 0;
+  bottom: 0;
+  width: 46px;
+  border-radius: 9px;
+  color: var(--muted);
+}
+.access-reveal[aria-pressed="true"],
+.access-reveal:hover {
+  color: var(--accent);
+}
+.access-reveal[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  width: 1.35rem;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(45deg);
+  box-shadow: 0 1px white;
+}
+.access-migrate {
+  display: flex;
+  align-items: flex-start;
+  cursor: pointer;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+.access-migrate input {
+  flex: none;
+  width: 1.08rem;
+  height: 1.08rem;
+  margin: 0.18rem 0 0;
+  accent-color: var(--accent);
+}
+#accountError:not(:empty) {
+  color: #a9382a;
+  background: #fff3f1;
+  font-size: 0.9rem;
+  border-radius: 9px;
+  padding: 0.55rem 0.8rem;
+  margin-top: 1rem;
+}
+@media (max-width: 970px) {
+  .access-grid {
+    grid-template-columns: minmax(0, 1.18fr) minmax(320px, 1fr);
+    gap: 1rem;
+  }
+  .access-guest .art {
+    display: block;
+    width: 24%;
+    right: 7%;
+    margin-top: -15%;
+  }
+  .access-guest .mid {
+    transform: translateZ(-28px);
+  }
+  .access-guest .base {
+    transform: translateZ(-56px);
+  }
+}
+@media (max-width: 780px) {
+  .access-grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: auto;
+    max-width: 560px;
+    min-height: auto;
+    padding: 1.1rem 0 2rem;
+  }
+  .access-guest h1 {
+    font-size: clamp(1.58rem, 7.1vw, 2.2rem);
+    margin: 0.65rem 0;
+  }
+  .access-guest p {
+    max-width: 65%;
+    font-size: 0.91rem;
+  }
+  .access-guest .art {
+    width: 25%;
+    right: 8%;
+    margin-top: -16%;
+  }
+  .access-guest .cta {
+    margin-top: 1rem;
+    gap: 0.85rem;
+  }
+  .access-guest .white {
+    min-width: 8rem;
+  }
+  .access-account {
+    padding: 1.15rem 1.4rem 1.5rem;
+  }
+  .access-account h2 {
+    font-size: 1.28rem;
+  }
+  .access-intro {
+    margin: 0.1rem 0 0.9rem;
+  }
+  .access-field + .access-field {
+    margin-top: 0.75rem;
+  }
+  .access-account .full {
+    margin-top: 1.1rem;
+  }
+}
+@media (max-width: 370px) {
+  .access-grid {
+    padding-top: 0.85rem;
+  }
+  .access-grid .feature,
+  .access-account {
+    padding: 1rem;
+  }
+  .access-guest .cta {
+    gap: 0.65rem;
+  }
+  .access-guest .white {
+    min-width: 7rem;
+    padding-inline: 0.75rem;
+  }
+  .access-guest .art {
+    width: 21%;
+    margin-top: -14%;
+  }
+}
+.accountBadge {
+  color: #5542be;
+  background: #f2f0ff;
+  border: 1px solid #e7e0ff;
+  border-radius: 50px;
+  padding: 0.32rem 0.85rem;
+  font-size: 0.88rem;
+  max-width: 10rem;
+}
+.accountBadge span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.instant {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  background: #eaf9f4;
+  border-radius: 0.8rem;
+  margin-top: 1.25rem;
+  min-height: 52px;
+  padding: 0.85rem 1rem;
+  font-size: 0.925rem;
+}
+.instant.miss {
+  background: #fff5e9;
+}
+.instant b {
+  margin-right: 0.65rem;
+}
+.answer:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.answer.isCorrect[aria-pressed="true"] {
+  background: #eaf9f4;
+  color: #087d62;
+  box-shadow: none;
+  border-color: #1aa581;
+}
+.answer.isCorrect[aria-pressed="true"] b {
+  background: #087d62;
+}
+.answer.isWrong[aria-pressed="true"] {
+  background: #fff5e9;
+  color: #91450d;
+  box-shadow: none;
+  border-color: #df9054;
+}
+.answer.isWrong[aria-pressed="true"] b {
+  background: #ac5212;
+}
+.noteWait {
+  color: #645779;
+  font-size: 0.9rem;
+}
+.noteWait:before {
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  display: inline-block;
+  border: 2px solid #d6cdff;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 0.55rem;
+  animation: spin 1.1s linear infinite;
+}
+@media (max-width: 600px) {
+  .accountBadge {
+    max-width: 5.2rem;
+    padding: 0.3rem 0.6rem;
+  }
+  #navigation {
+    gap: 0.6rem;
+  }
+}
+@media (max-width: 400px) {
+  .accountBadge {
+    max-width: 4.3rem;
+  }
+  #navigation .plain .i {
+    display: none;
+  }
+  .nav .brand {
+    font-size: 1.12rem;
+    gap: 0.23rem;
+  }
+  #navigation {
+    gap: 0.45rem;
+  }
+}
+@media (max-width: 360px) {
+  .accountBadge {
+    max-width: 3.5rem;
+    padding: 0.25rem 0.4rem;
+  }
+  .nav .brand {
+    font-size: 1rem;
+  }
+  .nav .brand img {
+    width: 26px;
+    height: 26px;
+  }
+}
+
 .modebar {
   display: flex;
   gap: 1.65rem;
@@ -1599,28 +1930,58 @@ dialog::backdrop,
     </div>
     <div id="toast" role="alert" hidden></div>
     <input type="file" id="ppt" accept=".pptx" hidden />
-  <script>"use strict"; const classroomAPI=(function config(){
- let address;
- let last=0;
- async function endpoint(){
-  if(address&&Date.now()-last<55000)return address;
-  const res=await fetch("./endpoint.json?v="+Math.floor(Date.now()/30000),{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
-  if(!res.ok)throw new Error("课堂地址暂时无法读取。");
-  const info=await res.json();
-  if(!(Date.parse(info.expires)>Date.now())||!/^https:\/\/[a-z0-9-]+\.(?:app\.)?lhr\.life$/.test(info.url))throw new Error("本次课堂服务已结束。");
-  address=info.url;last=Date.now();return address;
- }
- return async function send(path,options){
-  const base=await endpoint();
-  const ctrl=new AbortController();
-  const timer=setTimeout(()=>ctrl.abort(),100000);
-  try {
-    const r=await fetch(base+path,{...options,credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:ctrl.signal});
-    if(!r.headers.get("Content-Type")?.toLowerCase().includes("application/json")){last=0;throw new Error("课堂服务暂时无法连接。")}
-    return r;
-  }catch(e){last=0;throw e}
-  finally{clearTimeout(timer)}
- }
+  <script>"use strict"; const classroomKey={"kty":"RSA","n":"2LTPb65SI5WSN91C8-AQC8En6mwsvWXB7-YXf5wTIZHJ3kIFwdaFTorsvjdr2nMiJD2n5P9FlLCScKHijDqTEFFY88ZZnHlCxmq5NGdojLxq8uGeVqbvD-ynqStxz_U8T5JMG4pRsFO6VimD2lw-UQ7RzGFFjwNPgdOVgg6wad9JChSdA7xUhaY3t1M_vPDL96ahsuxBFch4zKI0-4YY-quYAdqFYJzkAiaV7U9cXrVBA5gI4NaUKnQDOsXtrot27j4aGt_42uBXz5TIVZ3wMIY2FrVntmtwCy3RbDRpqYX3NvE_QEacYWIE891llFky5cmSKNHoKWp7g03_NT0UExBwtbzmlcpUveif3K5TOXbYztcFfhIvniKfeMGU18FCuHzeDTAeYbMZL_70uJfD4nQj6R12s2Vs6UbqFrvx35KEKON1PBzShckMPQdoPGjdDZTwoEs5ZBpE1Oqlbo9G-eSEY9rjZxDjUO1AYNVlScDuZgRDPIgY0vtZsxbFGm2F","e":"AQAB"}; const classroomAPI=(function config() {
+  let address;
+  let last = 0;
+  async function endpoint(live = false) {
+    if (!live && address && Date.now() - last < 25000) return address;
+    const res = await fetch(
+      live
+        ? "https://api.github.com/repos/TianyuUniverse/learntrace-classroom/contents/endpoint.json"
+        : "./endpoint.json?v=" + Math.floor(Date.now() / 15000),
+      {
+        cache: "no-store",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        signal: AbortSignal.timeout?.(8500),
+      },
+    );
+    if (!res.ok) throw new Error("课堂地址暂时无法读取。");
+    const data = await res.json();
+    const info = live ? JSON.parse(atob(data.content)) : data;
+    if (
+      !(Date.parse(info.expires) > Date.now()) ||
+      !/^https:\/\/[a-z0-9-]+\.(?:app\.)?lhr\.life$/.test(info.url)
+    )
+      throw new Error("本次课堂服务已结束。");
+    address = info.url;
+    last = Date.now();
+    return address;
+  }
+  return async function send(action, token, body) {
+    let path;
+    try {
+      path = await endpoint();
+      return await sendProtected(
+        path + "/api/v4",
+        classroomKey,
+        action,
+        token,
+        body,
+      );
+    } catch (e) {
+      last = 0;
+      const fresh = await endpoint(true);
+      if (fresh === path) throw e;
+      return sendProtected(
+        fresh + "/api/v4",
+        classroomKey,
+        action,
+        token,
+        body,
+      );
+    }
+  };
 })();
 // Browser-only PPTX importer. Reads selected XML parts in memory, never fetches links.
 (() => {
@@ -1862,6 +2223,186 @@ dialog::backdrop,
     }
   };
 })();
+
+;
+"use strict";
+
+// The public key is bundled with the page, never fetched from the temporary API address.
+async function sendProtected(url, publicJwk, action, token, body) {
+  if (!globalThis.crypto?.subtle)
+    throw new Error("当前浏览器不支持安全传输，请更新后再试。");
+  const { subtle } = crypto;
+  const [rsa, aes] = await Promise.all([
+    subtle.importKey(
+      "jwk",
+      publicJwk,
+      { name: "RSA-OAEP", hash: "SHA-256" },
+      false,
+      ["wrapKey"],
+    ),
+    subtle.generateKey({ name: "AES-GCM", length: 256 }, true, [
+      "encrypt",
+      "decrypt",
+    ]),
+  ]);
+  const header = new Uint8Array(6);
+  header[0] = 1;
+  header[1] = typeof DecompressionStream === "function" ? 1 : 0;
+  new DataView(header.buffer).setUint32(2, Math.floor(Date.now() / 1000));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  iv[0] = 0;
+  const clear = new TextEncoder().encode(
+    JSON.stringify({ action, token, body }),
+  );
+  const [wrapped, ciphertext] = await Promise.all([
+    subtle.wrapKey("raw", aes, rsa, "RSA-OAEP"),
+    subtle.encrypt({ name: "AES-GCM", iv, additionalData: header }, aes, clear),
+  ]);
+  const packet = new Uint8Array(
+    18 + wrapped.byteLength + ciphertext.byteLength,
+  );
+  if (packet.length > 920000) throw new Error("材料过大，请分章上传。");
+  packet.set(header);
+  packet.set(iv, 6);
+  packet.set(new Uint8Array(wrapped), 18);
+  packet.set(new Uint8Array(ciphertext), 18 + wrapped.byteLength);
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 80000);
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: packet,
+      credentials: "omit",
+      redirect: "error",
+      referrerPolicy: "no-referrer",
+      signal: ctrl.signal,
+    });
+    if (
+      !response.headers
+        .get("content-type")
+        ?.toLowerCase()
+        .startsWith("application/octet-stream")
+    )
+      throw new Error("课堂连接未通过校验。");
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (bytes.length < 28 || ![1, 2].includes(bytes[0]))
+      throw new Error("课堂响应格式错误。");
+    const plain = await subtle.decrypt(
+      { name: "AES-GCM", iv: bytes.subarray(0, 12) },
+      aes,
+      bytes.subarray(12),
+    );
+    const payload =
+      bytes[0] === 2
+        ? new Response(plain).body.pipeThrough(new DecompressionStream("gzip"))
+        : plain;
+    return new Response(payload, {
+      status: response.status,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store",
+      },
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+;
+"use strict";
+
+// 同一张因果掩码示意图用于体验入口和课程库。
+function courseArt() {
+  const tiles = Array.from({ length: 36 }, (_, i) => {
+    const visible = i % 6 <= Math.floor(i / 6);
+    const opacity = 0.48 + ((i * 17) % 8) * 0.07;
+    return `<i class="${visible ? "lit" : ""}" style="--v:${opacity}"></i>`;
+  });
+  return `<div class="art" aria-hidden="true">
+    <div class="sheet base"></div><div class="sheet mid"></div>
+    <div class="sheet face">${tiles.join("")}</div>
+  </div>`;
+}
+
+function accessView(mode = "welcome", hasGuest = false) {
+  const register = mode === "register";
+  const action = register ? "register" : "login";
+  const switchMode = btn(
+    "access",
+    register ? "已有账号，去登录" : "注册新账号",
+    "access-switch",
+    register ? "login" : "register",
+    'type="button"',
+  );
+  const migration =
+    register && hasGuest
+      ? `<label class="access-migrate">
+          <input type="checkbox" name="importGuest" />
+          <span>把本机游客课程和记录转入新账号</span>
+        </label>`
+      : "";
+  return `<div class="access-grid">
+    <section class="feature access-guest">
+      ${courseArt()}
+      <div class="cover">
+        <div class="eyebrow">${icon("GraduationCap")}大语言模型 · 5 道示例题</div>
+        <h1>Transformer<br>随堂练习</h1>
+        <p>答错后再追问一题，<br>找出容易混淆的概念。</p>
+        <div class="cta">
+          ${btn("guest", icon("Play") + "游客体验", "white", "", 'type="button"')}
+          <span>免注册，直接答题</span>
+        </div>
+      </div>
+    </section>
+    <section class="card access-account" aria-labelledby="accessHeading">
+      <div class="row">
+        <h2 id="accessHeading">${register ? "创建账号" : "账号登录"}</h2>
+        ${switchMode}
+      </div>
+      <p class="access-intro">${register ? "课堂使用请设置独立密码。" : "登录后，换台设备也能继续练习、回顾错题。"}</p>
+      <form id="accountForm" method="post" data-mode="${action}">
+        <div class="access-field">
+          <label for="accessName">用户名</label>
+          <input id="accessName" type="text" name="username" required
+            autocomplete="username" autocapitalize="none" autocorrect="off"
+            spellcheck="false" minlength="2" maxlength="24"
+            pattern="[\\p{Script=Han}A-Za-z0-9_\\-]{2,24}"
+            title="2 至 24 个字符，可用汉字、英文字母、数字、下划线或短横线"
+            placeholder="${register ? "2 至 24 个字符" : "请输入用户名"}"
+            ${register ? 'aria-describedby="accessNameHelp"' : ""} />
+          ${register ? '<small id="accessNameHelp">支持汉字、字母、数字、下划线和短横线</small>' : ""}
+        </div>
+        <div class="access-field">
+          <label for="accessPassword">密码</label>
+          <div class="access-secret">
+            <input id="accessPassword" type="password" name="password" required
+              autocomplete="${register ? "new-password" : "current-password"}"
+              autocapitalize="none" autocorrect="off" spellcheck="false"
+              minlength="10" maxlength="128"
+              placeholder="${register ? "10 至 128 个字符" : "请输入密码"}" />
+            <button class="access-reveal" type="button" aria-controls="accessPassword"
+              aria-label="显示密码" aria-pressed="false">${icon("Eye")}</button>
+          </div>
+        </div>
+        ${migration}
+        <p id="accountError" role="alert"></p>
+        <button type="submit" class="primary full">${register ? "注册并登录" : "登录"}</button>
+      </form>
+    </section>
+  </div>`;
+}
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("#accountForm .access-reveal");
+  if (!button) return;
+  const password = button.form.elements.namedItem("password");
+  const visible = password.type === "password";
+  password.type = visible ? "text" : "password";
+  button.setAttribute("aria-pressed", String(visible));
+  button.setAttribute("aria-label", visible ? "隐藏密码" : "显示密码");
+});
 
 ;
 "use strict";
@@ -2393,23 +2934,33 @@ const btn = (action, label, cls = "plain", value = "", extra = "") =>
 const row = (a, b) => '<div class="row">' + a + b + "</div>";
 let token,
   course,
+  user = null,
+  currentMode = "welcome",
+  guestUsed = false,
   items = [],
   chosen = -1,
   pending = null,
   busy = false,
+  answerPending = false,
   timer,
   hasLoaded = false;
 try {
   token = localStorage.getItem("learntrace.classroom.sid");
+  guestUsed = !!token && localStorage.getItem("lt.guestUsed") !== "0";
 } catch {}
-if (!token || !/^[a-f0-9]{64}$/.test(token)) {
-  token = Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) =>
+function newGuest() {
+  const value = Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) =>
     n.toString(16).padStart(2, "0"),
   ).join("");
   try {
-    localStorage.setItem("learntrace.classroom.sid", token);
+    localStorage.setItem("learntrace.classroom.sid", value);
+    localStorage.setItem("lt.guestUsed", "0");
   } catch {}
+  guestUsed = false;
+  return value;
 }
+if (!token || !/^[a-f0-9]{64}$/.test(token)) token = newGuest();
+let guestToken = token;
 function pop(title, html) {
   $("#modalTitle").textContent = title;
   $("#content").innerHTML = html;
@@ -2429,21 +2980,32 @@ function loader(op, desc) {
   $("#progress").textContent = desc || "";
 }
 async function api(action, body = {}) {
+  const sentBy = token;
   let response;
   try {
-    response = await classroomAPI("/api/" + action, {
-      method: "POST",
-      headers: { "X-LearnTrace": token, "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
+    response =
+      typeof classroomAPI === "function"
+        ? await classroomAPI(action, token, body)
+        : await fetch("/api/" + action, {
+            method: "POST",
+            headers: {
+              "X-LearnTrace": token,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(body),
+          });
   } catch {
     throw new Error("暂时连不上课堂服务，请稍候重试，或请演示者检查后端。");
   }
   const data = await response
     .json()
     .catch(() => ({ error: "服务暂时没有响应，请刷新后重试。" }));
+  if (response.status === 401 && action !== "auth" && token === sentBy && user)
+    resetAccount();
   if (!response.ok || data.error)
-    throw new Error(data.error || "操作失败，请重试。");
+    throw Object.assign(new Error(data.error || "操作失败，请重试。"), {
+      status: response.status,
+    });
   return data;
 }
 function header() {
@@ -2451,28 +3013,90 @@ function header() {
     (course
       ? btn("home", icon("Layers") + "课程库") +
         btn("history", icon("History") + "记录")
-      : "") + btn("about", icon("BrainCircuit") + "DeepSeek", "engine");
+      : btn("about", icon("BrainCircuit") + "DeepSeek", "engine")) +
+    (["welcome", "login", "register"].includes(currentMode)
+      ? ""
+      : btn(
+          "identity",
+          "<span>" + esc(user || "游客") + "</span>",
+          "accountBadge",
+        ));
 }
+function access(mode = "welcome") {
+  modal.close();
+  course = null;
+  chosen = -1;
+  pending = null;
+  draftQuestion = "";
+  bookFilter = "pending";
+  currentMode = mode;
+  header();
+  view.innerHTML = accessView(mode, guestUsed);
+  window.scrollTo(0, 0);
+}
+function resetAccount() {
+  try {
+    sessionStorage.removeItem("lt.account");
+  } catch {}
+  user = null;
+  token = guestToken;
+  items = [];
+  hasLoaded = false;
+  access();
+}
+function signedIn(data) {
+  if (data.token) token = data.token;
+  user = data.username;
+  try {
+    sessionStorage.setItem("lt.account", token);
+  } catch {}
+  items = data.items;
+  hasLoaded = true;
+  home();
+}
+document.addEventListener("submit", async (event) => {
+  const form = event.target;
+  if (form.id !== "accountForm") return;
+  event.preventDefault();
+  if (busy) return;
+  const mode = form.dataset.mode;
+  const importGuest =
+    mode === "register" && !!form.elements.importGuest?.checked;
+  const submit = form.querySelector('[type="submit"]');
+  const before = submit.textContent;
+  $("#accountError").textContent = "";
+  submit.textContent = mode === "register" ? "正在注册…" : "正在登录…";
+  submit.disabled = true;
+  busy = true;
+  try {
+    const response = await api("auth", {
+      mode,
+      username: form.elements.username.value.trim(),
+      password: form.elements.password.value,
+      importGuest,
+    });
+    form.reset();
+    if (importGuest) guestToken = newGuest();
+    signedIn(response);
+  } catch (e) {
+    form.querySelector("#accountError").textContent = e.message;
+  } finally {
+    submit.disabled = false;
+    submit.textContent = before;
+    busy = false;
+  }
+});
 function home() {
+  currentMode = "home";
   course = null;
   draftQuestion = "";
   bookFilter = "pending";
   header();
   const demo = items.find((x) => x.demo);
-  const tiles = Array.from(
-    { length: 36 },
-    (_, i) =>
-      '<i class="' +
-      (i % 6 <= Math.floor(i / 6) ? "lit" : "") +
-      '" style="--v:' +
-      (0.48 + ((i * 17) % 8) * 0.07) +
-      '"></i>',
-  ).join("");
   view.innerHTML =
     '<div class="home"><div class="intro"><h1>课程练习</h1><p>从一道题开始，找出需要再学一遍的知识点。</p></div>' +
-    '<div class="choices"><section class="feature"><div class="art" aria-hidden="true"><div class="sheet base"></div><div class="sheet mid"></div><div class="sheet face">' +
-    tiles +
-    "</div></div>" +
+    '<div class="choices"><section class="feature">' +
+    courseArt() +
     '<div class="cover"><div class="eyebrow">' +
     icon("GraduationCap") +
     " 大语言模型 · 第 3、5、6 讲</div><h2>Transformer<br>随堂练习</h2>" +
@@ -2705,7 +3329,9 @@ function practice(s) {
   const q = s.question;
   if (!q)
     return (
-      '<div class="pending"><h3>已经记录你的选择</h3><p>再做一道小题，看看是哪一步容易混淆。</p>' +
+      '<div class="pending"><h3>已经记录你的选择</h3><p>' +
+      esc(s.failedProbe || "再做一道小题，看看是哪一步容易混淆。") +
+      "</p>" +
       btn("probe", "生成追问", "primary") +
       "</div>"
     );
@@ -2738,6 +3364,7 @@ function practice(s) {
       )
       .join("") +
     "</div>" +
+    '<div id="mark" role="status" hidden></div>' +
     btn(
       "submit",
       "提交答案",
@@ -2776,6 +3403,122 @@ function review(a, s, showStem = true) {
     "</div></div>"
   );
 }
+const pendingNotes = new Set();
+function coachText(s) {
+  if (s.note) return "<p>" + esc(s.note) + "</p>";
+  if (pendingNotes.has(s.id + ":" + s.round))
+    return '<p class="noteWait" role="status">正在补充个性化讲解，可先看解析或继续练习。</p>';
+  return btn("explain", "获取个性化讲解", "plain");
+}
+async function supplement(s) {
+  const key = s.id + ":" + s.round;
+  if (s.note || s.phase !== "feedback" || pendingNotes.has(key)) return;
+  const sentBy = token;
+  const update = () => {
+    if (
+      sentBy !== token ||
+      course?.id !== s.id ||
+      course?.round !== s.round ||
+      course?.phase !== "feedback"
+    )
+      return;
+    const card = $("#coachBody");
+    if (card) card.innerHTML = coachText(course);
+  };
+  pendingNotes.add(key);
+  update();
+  try {
+    const reply = await api("note", { id: s.id, round: s.round });
+    if (
+      sentBy !== token ||
+      course?.id !== s.id ||
+      reply.id !== s.id ||
+      reply.round !== s.round
+    )
+      return;
+    const record = course.history.find((x) => x.round === s.round);
+    if (record) record.note = reply.note;
+    if (course.round === s.round && course.phase === "feedback")
+      course.note = reply.note;
+  } catch (e) {
+    if (course?.id === s.id && course?.round === s.round) toast(e.message);
+  } finally {
+    pendingNotes.delete(key);
+    update();
+  }
+}
+async function immediate(s, index) {
+  const q = s.question;
+  if (!q.check || !crypto.subtle) return;
+  const bytes = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(q.nonce + ":" + index),
+  );
+  const digest = Array.from(new Uint8Array(bytes), (n) =>
+    n.toString(16).padStart(2, "0"),
+  ).join("");
+  const result = digest === q.check;
+  if (course !== s || !busy || !$("#mark")) return;
+  const el = $("#mark");
+  el.className = result ? "instant ok" : "instant miss";
+  const answer = document.querySelectorAll(".answer")[index];
+  answer?.classList.add(result ? "isCorrect" : "isWrong");
+  el.innerHTML =
+    icon(result ? "CircleCheck" : "CircleX") +
+    "<span><b>" +
+    (result ? "答对了" : "这次选错了") +
+    "</b>" +
+    (s.phase === "main" && !result
+      ? "正在挑选一道追问。"
+      : "正在同步答题记录。") +
+    "</span>";
+  el.hidden = false;
+  $("#submit").hidden = true;
+  el.scrollIntoView({ block: "nearest" });
+}
+async function submitChoice(s) {
+  if (chosen < 0 || !s.question || busy) return;
+  const index = chosen;
+  busy = true;
+  answerPending = true;
+  $("#toast").hidden = true;
+  $("#submit").disabled = true;
+  $("#submit").textContent = "正在提交…";
+  document.querySelectorAll(".answer").forEach((el) => (el.disabled = true));
+  immediate(s, index).catch(() => {});
+  try {
+    const next = await api("answer", {
+      id: s.id,
+      rev: s.rev,
+      index,
+      fast: true,
+    });
+    if (course !== s) return;
+    answerPending = false;
+    render(next, currentMode);
+    if (next.phase === "feedback") void supplement(next);
+    if (next.failedProbe) toast(next.failedProbe);
+  } catch (e) {
+    answerPending = false;
+    if (course === s) {
+      try {
+        const latest = await api("open", { id: s.id });
+        if (course !== s) return;
+        render(latest, currentMode, latest.rev === s.rev);
+        if (latest.rev !== s.rev) {
+          if (latest.phase === "feedback") void supplement(latest);
+          return;
+        }
+      } catch {
+        if (course === s) render(s, currentMode, true);
+      }
+    }
+    toast(e.message);
+  } finally {
+    busy = false;
+    answerPending = false;
+  }
+}
 function feedback(s) {
   const r = s.result,
     ok = s.answers[0].ok;
@@ -2798,11 +3541,9 @@ function feedback(s) {
     (!ok ? "<h3>" + esc(r.title) + "</h3>" : "") +
     '<div class="coach"><b>' +
     icon("Sparkles") +
-    " 个性化讲解</b>" +
-    (s.note
-      ? "<p>" + esc(s.note) + "</p>"
-      : btn("explain", "获取讲解", "plain")) +
-    "</div>" +
+    ' 个性化讲解</b><div id="coachBody">' +
+    coachText(s) +
+    "</div></div>" +
     s.answers
       .map(
         (a, i) =>
@@ -2880,6 +3621,7 @@ function lessonView(s) {
   );
 }
 function render(s, mode = "learn", preserveChoice = false) {
+  currentMode = mode;
   if (!preserveChoice) chosen = -1;
   course = s;
   header();
@@ -2899,6 +3641,12 @@ function render(s, mode = "learn", preserveChoice = false) {
     "</div>" +
     pages[mode](s);
   requestAnimationFrame(draw);
+  if (answerPending && mode === "learn" && s.question) {
+    document
+      .querySelectorAll(".answer,#submit")
+      .forEach((el) => (el.disabled = true));
+    immediate(s, chosen).catch(() => {});
+  }
   window.scrollTo(0, 0);
 }
 function about() {
@@ -2923,6 +3671,7 @@ function about() {
   );
 }
 const messages = {
+  guest: ["正在打开游客练习", "无需注册，进度保存在本浏览器对应的游客记录中"],
   retry: ["正在准备变式题", "保持原考点，换一个情境考查理解"],
   consult: ["正在核对课件", "DeepSeek 正在检索相关片段并核实引文"],
   demo: ["正在打开随堂练习", "首次准备题库时需要生成并复核题目"],
@@ -2933,9 +3682,51 @@ const messages = {
   focus: ["正在准备专项练习", "检查题库并按需生成新题"],
 };
 async function act(action, key) {
+  if (action === "close") return modal.close();
+  if (action === "tab" && course && (!busy || answerPending))
+    return render(course, key, true);
   if (busy) return;
   const s = course;
-  if (action === "tab") return render(s, key, true);
+  if (action === "submit") return submitChoice(s);
+  if (action === "explain") return supplement(s);
+  if (action === "access") return access(key);
+  if (action === "identity")
+    return pop(
+      user ? "我的账号" : "游客模式",
+      (user
+        ? "<p>当前账号 · " +
+          esc(user) +
+          "</p><p>在其他设备使用同一账号登录，即可继续练习。</p>" +
+          btn("logout", "退出登录", "primary full")
+        : "<p>当前记录仅关联这个浏览器。注册时可以选择转入新账号。</p>" +
+          btn("access", "注册新账号", "primary full", "register") +
+          btn("access", "登录已有账号", "plain", "login")) +
+        '<div class="row">' +
+        btn("about", "关于 DeepSeek") +
+        btn("privacy", "数据说明") +
+        "</div>",
+    );
+  if (action === "logout") {
+    busy = true;
+    modal.close();
+    loader("正在退出登录", "正在撤销当前会话");
+    try {
+      await api("auth", { mode: "logout" });
+      resetAccount();
+    } catch (e) {
+      resetAccount();
+      toast("本机登录已清除，服务器会话可能尚未撤销。");
+    } finally {
+      busy = false;
+      loader();
+    }
+    return;
+  }
+  if (
+    action === "home" &&
+    ["welcome", "login", "register"].includes(currentMode)
+  )
+    return access();
   if (action === "downloadReport") return exportReport(s);
   if (action === "filterBook") {
     bookFilter = key;
@@ -2948,13 +3739,12 @@ async function act(action, key) {
     field.focus();
     return;
   }
-  if (action === "close") return modal.close();
   if (action === "about") return about();
   if (action === "pick") return $("#ppt").click();
   if (action === "privacy")
     return pop(
       "数据说明",
-      "<p>本次课堂由 GitHub Pages 提供网页，问题与练习数据经 localhost.run 临时 HTTPS 服务转到演示电脑。网站通过此浏览器保存的随机标识区分学习记录。请勿在公共设备留下课件。清除网站数据后将无法再从这里找回记录。</p><p>在浏览器内解压 PPTX，确认后网站保存提取文字、练习进度、错题和最近 8 次问答。出题、讲解与答疑会将相关片段、选择或问题发给 DeepSeek 官方 API。请仅使用允许分享的课件。</p><p>在课程库选择“移除”可删除该课在本站的记录。</p>",
+      "<p>本次课堂由 GitHub Pages 提供网页，问题与练习数据经 localhost.run 临时 HTTPS 服务转到演示电脑。网站通过此浏览器保存的随机标识区分游客记录。清除网站数据后无法找回未迁移的游客记录。账号用户可以重新登录。使用公共设备后请退出账号。</p><p>确认导入后，网站保存提取文字、练习进度、错题和最近 8 次问答。出题、讲解与答疑会将相关片段、选择或问题发给 DeepSeek 官方 API。请仅使用允许分享的课件。</p><p>在课程库选择“移除”可删除该课在本站的记录。</p>",
     );
   if (action === "bkt")
     return pop(
@@ -3037,7 +3827,18 @@ async function act(action, key) {
       window.scrollTo(0, 0);
       return;
     }
-    if (action === "import") {
+    if (action === "guest") {
+      try {
+        sessionStorage.removeItem("lt.account");
+      } catch {}
+      token = guestToken;
+      user = null;
+      await send("guest");
+      guestUsed = true;
+      try {
+        localStorage.setItem("lt.guestUsed", "1");
+      } catch {}
+    } else if (action === "import") {
       await send("import", { pages: pending });
       pending = null;
     } else if (action === "open") await send("open", { id: key });
@@ -3045,12 +3846,10 @@ async function act(action, key) {
     else if (action === "consult") {
       await send("consult", { question: key });
       return;
-    } else if (action === "submit") await send("answer", { index: chosen });
-    else if (action === "focus") await send("focus", { skill: key });
+    } else if (action === "focus") await send("focus", { skill: key });
     else await send(action);
     if (course.phase === "need_probe") await send("probe");
-    if (course.phase === "feedback" && !course.note && action !== "explain")
-      await send("explain");
+    if (course.phase === "feedback" && !course.note) void supplement(course);
   } catch (e) {
     if (action === "import" && pending) {
       pop(
@@ -3070,17 +3869,31 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-do]");
   if (b) act(b.dataset.do, b.dataset.key);
 });
-home();
-api("list")
-  .then((data) => {
-    items = data.items;
-    hasLoaded = true;
-    if (!course) home();
-  })
-  .catch((e) => {
-    hasLoaded = true;
-    if (!course) home();
+async function boot() {
+  let saved;
+  try {
+    saved = sessionStorage.getItem("lt.account");
+  } catch {}
+  if (!/^u_[a-f0-9]{64}$/.test(saved || "")) return access();
+  token = saved;
+  busy = true;
+  loader("正在恢复账号", "读取你的学习进度");
+  try {
+    signedIn(await api("auth", { mode: "me" }));
+  } catch (e) {
+    if (e.status === 401) resetAccount();
+    else {
+      token = guestToken;
+      access();
+      $("#accountError").innerText =
+        "暂时无法同步账号，可以刷新重试或重新登录。";
+    }
     toast(e.message);
-  });
+  } finally {
+    busy = false;
+    loader();
+  }
+}
+boot();
 </script></body>
 </html>
