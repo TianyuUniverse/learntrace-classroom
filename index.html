@@ -17,6 +17,8 @@
     
     
     
+    
+    
   <meta name="referrer" content="no-referrer"><style>* {
   box-sizing: border-box;
 }
@@ -1662,6 +1664,169 @@ dialog::backdrop,
   color: #5b44c8;
 }
 
+.insights {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.ins-path {
+  background: #fcfcff;
+  border: 1px solid var(--line);
+  padding: 0.7rem;
+  border-radius: 14px;
+}
+.ins-head,
+.ins-step {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.ins-head {
+  margin: 0 0.2rem 0.45rem;
+  color: #5740bb;
+  font-weight: 600;
+}
+.insights .i {
+  margin: 0;
+  width: 1rem;
+  height: 1rem;
+}
+.ins-head > span:last-child,
+.ins-time {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+.ins-concept {
+  --ins-dot: 1.4rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--ins-dot) minmax(0, 1fr) auto;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.42rem 0.28rem;
+  border-radius: 9px;
+}
+.ins-concept:hover,
+.ins-concept:focus-visible {
+  background: #f2f1fc;
+}
+.ins-index {
+  position: relative;
+  display: grid;
+  place-content: center;
+  height: var(--ins-dot);
+  border-radius: 50%;
+  color: #575f80;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: #eaedf7;
+}
+.ins-linked::before,
+.ins-leads::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: calc(50% - var(--ins-dot) / 2 - 2px);
+  left: calc(0.28rem + var(--ins-dot) / 2 - 1px);
+  background: #d5d6ee;
+}
+.ins-linked::before {
+  top: 0;
+}
+.ins-leads::after {
+  bottom: 0;
+}
+.ins-name > span,
+.ins-note {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.ins-state {
+  display: inline-flex;
+  gap: 0.24rem;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.ins-cited {
+  background: var(--lav);
+  color: #5036ba;
+}
+.ins-cited .ins-index {
+  background: var(--accent);
+  color: white;
+}
+.ins-cited .ins-state {
+  color: inherit;
+  font-weight: 600;
+}
+.ins-work {
+  border: 0;
+}
+.ins-work summary {
+  padding: 0.75rem 0;
+  color: #5740bb;
+  font-size: 0.9rem;
+}
+.ins-work summary > span,
+.ins-reuse {
+  display: inline-block;
+  font-size: 0.78rem;
+  margin-left: 0.3rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.ins-work .ins-revise,
+.ins-work .ins-abstain {
+  color: var(--warning);
+}
+.ins-work ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ins-work li {
+  padding: 0.65rem 0;
+}
+.ins-work li + li {
+  border-top: 1px solid var(--line);
+}
+.ins-step {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.ins-step b {
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+.ins-kind {
+  background: #eef1f8;
+  border-radius: 5px;
+  padding: 0.09rem 0.35rem;
+  color: #4c5575;
+  font-size: 0.75rem;
+}
+.ins-model {
+  color: #5640be;
+  background: var(--lav);
+}
+.ins-pass {
+  color: var(--good);
+}
+.ins-step + .ins-note {
+  margin-top: 0.3rem;
+}
+.insights + .retrieval {
+  margin-top: 0;
+}
+
 .report-view {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(340px, 1fr);
@@ -2833,18 +2998,27 @@ function mistakeView(s) {
 function questionsFor(s) {
   if (s.demo)
     return [
+      "GPT 训练时为什么看不到后文？生成时 KV 缓存又能复用什么？",
       "GPT 和 BERT 能看到的上下文有什么区别？",
       "为什么 LoRA 可以减少要训练的参数？",
-      "对话越来越长时，KV 缓存为什么会占用更多显存？",
     ];
   const keys = Object.keys(s.nodes);
   const focus = s.question?.skill || s.result?.target || keys[0];
-  const prompts = ["请举例解释“" + s.nodes[focus] + "”的核心原理。"];
+  const prompts = ["请解释“" + s.nodes[focus] + "”的核心原理。"];
+  const dependent = keys.find((k) => s.parents[k]?.length);
+  if (dependent)
+    prompts.unshift(
+      "“" +
+        s.nodes[s.parents[dependent][0]] +
+        "”和“" +
+        s.nodes[dependent] +
+        "”各自起什么作用？",
+    );
   for (const k of keys.filter((k) => k !== focus).slice(0, 2)) {
     prompts.push("课件是如何介绍“" + s.nodes[k] + "”的？");
   }
   if (prompts.length < 3) prompts.push("这份课件里最值得复习的知识点有哪些？");
-  return prompts;
+  return prompts.slice(0, 3);
 }
 function evidenceView(s, trace) {
   if (!trace) return "";
@@ -2920,6 +3094,7 @@ function answerCard(s, item, question = true) {
           .join("") +
         "</div>"
       : "<small>未找到可核实的课件依据。</small>") +
+    insightView(s, item.trace, item.citations) +
     evidenceView(s, item.trace) +
     "</div></article>"
   );
@@ -2986,6 +3161,126 @@ document.addEventListener("submit", (event) => {
 document.addEventListener("input", (event) => {
   if (event.target.id === "askField") draftQuestion = event.target.value;
 });
+
+;
+"use strict";
+
+function insightView(s, trace, citations = []) {
+  if (!trace) return "";
+  const graph = trace.graph;
+  const steps = Array.isArray(trace.steps)
+    ? trace.steps.filter((step) => step?.role)
+    : [];
+  const reused = trace.cached ? '<span class="ins-reuse">已复用</span>' : "";
+
+  function knowledgePath() {
+    if (!Array.isArray(graph?.nodes)) return "";
+    const nodes = new Map();
+    for (const node of graph.nodes) {
+      if (node && Object.prototype.hasOwnProperty.call(s.nodes || {}, node.id))
+        nodes.set(node.id, node);
+    }
+    if (!nodes.size) return "";
+    const parents = new Map([...nodes.keys()].map((id) => [id, new Set()]));
+    for (const { from, to } of graph.edges || []) {
+      if (nodes.has(from) && from !== to) parents.get(to)?.add(from);
+    }
+    // Keep related concepts together, even when retrieval starts at a later topic.
+    const seen = new Set(),
+      order = [];
+    function visit(id) {
+      if (seen.has(id) || !nodes.has(id)) return;
+      seen.add(id);
+      parents.get(id).forEach(visit);
+      order.push(id);
+    }
+    for (const path of graph.paths || []) path.forEach(visit);
+    nodes.forEach((node) => visit(node.id));
+
+    const cited = new Set(citations.map((c) => String(c.page)));
+    const used = new Set((trace.used || []).map(String));
+    const rows = order.map((id, i) => {
+      const page = String(nodes.get(id).page);
+      const ref = s.refs?.[page];
+      const hit = cited.has(page);
+      const state = hit
+        ? "已引用该页"
+        : used.has(page)
+          ? "模型未引用"
+          : "仅检索";
+      const previous = order[i - 1];
+      const linked = parents.get(id).has(previous);
+      const leads = parents.get(order[i + 1])?.has(id);
+      const other = [...parents.get(id)]
+        .filter((p) => p !== previous)
+        .map((p) => s.nodes[p]);
+      const label = `<span class="ins-index">${i + 1}</span>
+        <span class="ins-name"><b>${esc(s.nodes[id])}</b>
+          ${ref ? `<span>${esc(ref)}</span>` : ""}
+          ${other.length ? `<span>先修 · ${esc(other.join("、"))}</span>` : ""}
+        </span>
+        <span class="ins-state">${hit ? icon("BookOpen") : ""}${state}</span>`;
+      return btn(
+        "sourceNode",
+        label,
+        "ins-concept" +
+          (hit ? " ins-cited" : "") +
+          (linked ? " ins-linked" : "") +
+          (leads ? " ins-leads" : ""),
+        id,
+        'type="button"',
+      );
+    });
+    return `<div class="ins-path">
+      <div class="ins-head">${icon("Route")}${graph.edges?.length ? "先修知识路径" : "相关知识点"}${!steps.length ? reused : ""}<span>点击查看出处</span></div>
+      ${rows.join("")}
+    </div>`;
+  }
+
+  function workflow() {
+    if (!steps.length) return "";
+    const models = new Set(
+      steps
+        .filter((step) => step.kind === "model" && step.status !== "skip")
+        .map((step) => step.role),
+    );
+    const revised = steps.some((step) => step.status === "revise");
+    const states = new Map([
+      ["pass", "完成"],
+      ["revise", "退回修订"],
+      ["abstain", "暂不作答"],
+      ["skip", "已跳过"],
+    ]);
+    const items = steps.map((step) => {
+      const model = step.kind === "model";
+      const state = states.has(step.status) ? step.status : "";
+      const ms = step.ms;
+      const duration =
+        Number.isFinite(ms) && ms >= 0 && state !== "skip"
+          ? `<span class="ins-time">${ms < 1000 ? Math.round(ms) + " ms" : (ms / 1000).toFixed(1) + " s"}</span>`
+          : "";
+      return `<li>
+        <div class="ins-step">
+          <span class="ins-kind${model ? " ins-model" : ""}">${model ? "模型" : "工具"}</span>
+          <b>${esc(step.role)}</b>
+          <span class="ins-${state}">${states.get(state) || ""}</span>${duration}
+        </div>
+        ${step.detail ? `<div class="ins-note">${esc(step.detail)}</div>` : ""}
+      </li>`;
+    });
+    return `<details class="ins-work">
+      <summary>协作记录
+        ${models.size ? `<span>${models.size} 个模型角色</span>` : ""}
+        ${revised ? '<span class="ins-revise">有返修</span>' : ""}
+        ${reused}
+      </summary>
+      ${trace.cached ? '<div class="ins-note">下方展示上次处理时的记录。</div>' : ""}
+      <ol>${items.join("")}</ol>
+    </details>`;
+  }
+  const content = knowledgePath() + workflow();
+  return content ? `<div class="insights">${content}</div>` : "";
+}
 
 ;
 "use strict";
@@ -3700,6 +3995,7 @@ function lessonView(s) {
     steps +
     '</div><div class="paper">' +
     (s.phase === "feedback" ? feedback(s) : practice(s)) +
+    insightView(s, s.workflow) +
     "</div></section>" +
     aside(s) +
     "</div>"
@@ -3740,6 +4036,7 @@ function about() {
   pop(
     "关于 LearnTrace",
     "<p>出题后，系统逐页核对引文，再单独调用 DeepSeek 隐去标准答案重新作答。复核结果一致的题目才会进入练习。</p><p>示例首批题来自第 3、5、6 讲的中文知识摘要，由 DeepSeek 生成后缓存。答错时，系统根据实际选择比较两道追问，选出其中一道。讲解也按本次作答生成。</p>" +
+        "<p>课件答疑先检索原文，按需沿先修关系补充资料。检索规划、讲解和证据复核分别调用同一个 DeepSeek 模型，每次只接收自己需要的材料。展开协作记录可查看各环节。</p>" +
       (logs.length
         ? '<div class="excerpt"><b>' +
           (a ? "本次课程最近调用" : "示例题生成记录") +
@@ -3758,7 +4055,7 @@ function about() {
 const messages = {
   guest: ["正在打开游客练习", "无需注册，进度保存在本浏览器对应的游客记录中"],
   retry: ["正在准备变式题", "保持原考点，换一个情境考查理解"],
-  consult: ["正在核对课件", "DeepSeek 正在检索相关片段并核实引文"],
+  consult: ["正在核对课件", "沿知识点查找资料，生成讲解后再单独复核引文"],
   demo: ["正在打开随堂练习", "首次准备题库时需要生成并复核题目"],
   import: ["正在根据课件出题", "DeepSeek 正在提取知识点、命题并独立复核答案"],
   probe: ["正在比较两道追问", "根据你的选择，挑一道更能区分错因的小题"],
@@ -3861,7 +4158,7 @@ async function act(action, key) {
       "<p>本次课程的课件文字和答题记录会一起删除，无法恢复。</p>" +
         btn("delete", "确认移除", "primary full", key),
     );
-  if (action === "skill")
+  if (action === "skill" || action === "sourceNode")
     return pop(
       s.nodes[key],
       "<p>" +
@@ -3873,6 +4170,13 @@ async function act(action, key) {
         "</p><p>先修知识 · " +
         (s.parents[key].map((k) => esc(s.nodes[k])).join("、") || "无") +
         "</p>" +
+        (action === "sourceNode" && s.excerpts?.[s.sources[key]]
+          ? '<div class="excerpt"><b>' +
+            (s.demo ? "课程知识摘要" : "课件页摘录") +
+            "</b>" +
+            esc(s.excerpts[s.sources[key]]) +
+            "</div>"
+          : "") +
         (["main", "feedback"].includes(s.phase)
           ? btn("focus", "练习这个知识点", "primary full", key)
           : "<p>请先完成本轮追问。</p>"),
