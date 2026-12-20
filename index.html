@@ -1,0 +1,3086 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>LearnTrace · 课程练习</title>
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzg4NzRmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU3NDVlMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjEyIiBmaWxsPSJ1cmwoI2EpIi8+PHBhdGggZD0iTTcgMTJMMTguNyAxOC4yVjMxTDcgMjQuNVoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMzMgMTJMMjEuMyAxOC4yVjMxTDMzIDI0LjVaIiBmaWxsPSIjZDBjYWZmIi8+PHBhdGggZD0iTTEwIDkuNUwyMCA0LjVMMzAgOS41TDIwIDE0LjhaIiBmaWxsPSIjZmZmIi8+PC9zdmc+DQo=" type="image/svg+xml" />
+    
+    
+    
+    
+    
+    
+    
+  <meta name="referrer" content="no-referrer"><style>* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #1c2140;
+  --muted: #666c88;
+  --line: #e4e6f2;
+  --accent: #6148e5;
+  --lav: #f0eeff;
+  --good: #087d62;
+  --warning: #ad5619;
+}
+html {
+  font:
+    16px/1.65 Inter,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  color: var(--ink);
+  background: #f6f7fd;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 12% 0%, #edeaff88, transparent 52%);
+  overflow-wrap: anywhere;
+}
+[hidden] {
+  display: none !important;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  gap: 0.45rem;
+  text-align: left;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s,
+    color 0.15s;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.52;
+}
+button:not(:disabled):active {
+  transform: translateY(1px);
+}
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #9988ff;
+  outline-offset: 3px;
+}
+.i {
+  height: 1.24rem;
+  width: 1.24rem;
+  vertical-align: middle;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex: none;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 2rem;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+}
+h2,
+h3 {
+  font-size: 1.18rem;
+  line-height: 1.55;
+}
+h2,
+.row,
+.brand,
+.nav,
+#navigation,
+.steps,
+.meta,
+.eyebrow,
+.cta,
+.verdict,
+.course,
+.wait,
+.route {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+h2 .i,
+.icon:hover,
+.plain:hover {
+  color: var(--accent);
+}
+.row,
+.nav,
+.course {
+  justify-content: space-between;
+}
+small,
+.plain,
+.icon,
+.meta,
+.intro p,
+.drop p,
+.blank,
+#content p {
+  color: var(--muted);
+}
+small {
+  font-size: 0.84rem;
+  display: block;
+}
+.plain,
+.icon {
+  font-size: 0.9rem;
+  padding: 0.45rem 0;
+}
+.wrap {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  height: 74px;
+}
+.brand {
+  font:
+    750 1.5rem/1 "Segoe UI",
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.brand em {
+  font-style: normal;
+  color: var(--accent);
+}
+#navigation {
+  gap: 1.6rem;
+}
+.engine {
+  color: #5443bd;
+  border: 1px solid #e6e1fc;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 100px;
+  background: #f6f4ff;
+  padding: 0.38rem 0.8rem;
+}
+.engine:hover,
+.node:hover {
+  background: #ebe7ff;
+}
+.home {
+  padding: 3.2rem 0;
+}
+.intro p {
+  margin-top: 0.4rem;
+}
+.choices,
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.76fr) minmax(354px, 1fr);
+  gap: 1.5rem;
+}
+.choices {
+  margin: 1.8rem 0 2.4rem;
+}
+.card,
+dialog,
+.feature {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow:
+    0 4px 16px #36385a05,
+    0 12px 30px #4a417305;
+}
+.feature {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  border: none;
+  padding: 2.5rem;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 95% 0%, #9584ff 0, transparent 60%),
+    linear-gradient(125deg, #4432b9, #674dee 62%, #7666fa);
+  box-shadow: 0 12px 30px #4835b823;
+}
+.feature:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: radial-gradient(#ffffff50 1px, transparent 1px);
+  background-size: 17px 17px;
+  mask-image: linear-gradient(to left, #000, transparent 58%);
+}
+.eyebrow,
+.cta span {
+  font-size: 0.9rem;
+  color: #f2eeff;
+}
+.eyebrow {
+  font-weight: 500;
+}
+.feature h2 {
+  display: block;
+  font:
+    700 clamp(2.15rem, 3.4vw, 3.1rem) / 1.2 "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+  margin: 1.15rem 0 0.7rem;
+  letter-spacing: -0.04em;
+}
+.feature p {
+  font-size: 0.94rem;
+  color: #efecff;
+  max-width: 21rem;
+}
+.cta {
+  margin-top: 1.9rem;
+  gap: 1.1rem;
+}
+.art {
+  position: absolute;
+  right: 8%;
+  top: 18%;
+  width: 28%;
+  aspect-ratio: 1;
+  z-index: -1;
+  transform-style: preserve-3d;
+  transform: perspective(750px) rotateX(55deg) rotateZ(-39deg);
+}
+.sheet {
+  position: absolute;
+  inset: 0;
+  border-radius: 10%;
+  background: linear-gradient(145deg, #ffffff44, #ae9aff22);
+  border: 2px solid #ffffff9c;
+  box-shadow:
+    0 5px #c6baff77,
+    0 12px 24px #27238955,
+    inset 0 0 26px #ebe4ff66;
+}
+.base {
+  transform: translateZ(-88px);
+}
+.mid {
+  transform: translateZ(-44px);
+}
+.face {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  padding: 7%;
+  gap: 3%;
+  background: linear-gradient(145deg, #aca3ff, #6954dc);
+}
+.face i {
+  background: #4639b977;
+  border-radius: 20%;
+}
+.face .lit {
+  background: linear-gradient(120deg, #fff, #a9fcff);
+  opacity: var(--v);
+  box-shadow:
+    0 2px #cdf6ff99,
+    0 2px 7px #abecff77;
+}
+.white,
+.primary {
+  font-weight: 600;
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 0.72rem 1.45rem;
+  line-height: 1.5;
+}
+.white {
+  background: white;
+  color: #4f38d5;
+  box-shadow: 0 4px 16px #241b9244;
+}
+.white:hover {
+  background: #f3f2ff;
+}
+.primary {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 4px 10px #4932b819;
+}
+.primary:not(:disabled):hover {
+  background: #5037d0;
+}
+.full {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+.drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 1.8rem;
+  outline: 1.5px dashed #dcd8f7;
+  outline-offset: -11px;
+}
+.drop.hover {
+  background: #edeaff;
+  outline-color: var(--accent);
+}
+.drop h2 {
+  font-size: 1.3rem;
+  margin: 0.9rem 0 0.3rem;
+}
+.drop p {
+  font-size: 0.95rem;
+}
+.drop button {
+  margin: 1.2rem 0 0.55rem;
+  min-width: 10rem;
+}
+.upload,
+.small-logo {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  border-radius: 16px;
+  background: var(--lav);
+  width: 56px;
+  height: 56px;
+}
+.upload .i {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+.small-logo {
+  flex: none;
+  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+}
+.blank,
+.course {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.1rem 1.4rem;
+  margin-top: 0.8rem;
+}
+.blank {
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  font-size: 0.95rem;
+}
+.entry {
+  gap: 1rem;
+  justify-content: start;
+  flex: 1;
+  font-weight: 600;
+}
+.entry:hover {
+  color: var(--accent);
+}
+.entry small {
+  color: var(--muted);
+  font-weight: 400;
+}
+.heading {
+  padding: 2rem 0 1.45rem;
+}
+.heading small {
+  white-space: nowrap;
+}
+.heading h1 {
+  font-size: 1.75rem;
+}
+.layout {
+  align-items: start;
+  padding-bottom: 3rem;
+  grid-template-columns: minmax(0, 1.7fr) minmax(360px, 1fr);
+}
+.steps {
+  padding: 1.35rem 2rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.94rem;
+  gap: 1rem;
+}
+.steps span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.steps i {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.steps .on {
+  font-weight: 650;
+  color: var(--accent);
+}
+.paper {
+  padding: 2rem;
+}
+.meta {
+  gap: 0.8rem;
+  font-size: 0.9rem;
+}
+.tag {
+  background: var(--lav);
+  color: #533bc6;
+  padding: 0.2rem 0.7rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.paper h3 {
+  margin: 1rem 0 1.3rem;
+  font-size: 1.25rem;
+  line-height: 1.7;
+}
+.answers,
+aside {
+  display: grid;
+  gap: 0.8rem;
+}
+.answer {
+  justify-content: start;
+  padding: 1rem 1.15rem;
+  border: 1.5px solid #dddfee;
+  border-radius: 14px;
+  gap: 1rem;
+  line-height: 1.55;
+}
+.answer b {
+  font-weight: 600;
+  color: #626b88;
+  background: #f1f3f9;
+  flex: none;
+  border-radius: 9px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+}
+@media (hover: hover) and (pointer: fine) {
+  .answer:hover {
+    border-color: #ad9ef8;
+  }
+}
+.node.traced {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--lav);
+}
+#lines .traced {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.answer[aria-pressed="true"] {
+  color: #4f36be;
+  border-color: #8c79fc;
+  background: #f6f5ff;
+}
+.answer[aria-pressed="true"] {
+  box-shadow: 0 0 0 1px #8874fb;
+}
+.answer[aria-pressed="true"] b {
+  color: white;
+  background: var(--accent);
+}
+aside {
+  gap: 1.3rem;
+}
+.panel {
+  padding: 1.35rem 1.5rem;
+}
+.panel small {
+  font-size: 0.825rem;
+  margin-top: 1.35rem;
+}
+#graph {
+  position: relative;
+  display: grid;
+  gap: 1.55rem;
+  margin-top: 1.45rem;
+}
+#lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  stroke: #c0b8ed;
+  stroke-width: 1.8;
+  fill: none;
+}
+.tier {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+  position: relative;
+  flex-wrap: wrap;
+}
+.node {
+  border-radius: 10px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #535975;
+  background: #f7f8fd;
+  border: 1px solid #e1e3ef;
+  padding: 0.45rem 0.75rem;
+}
+.node.current {
+  background: var(--accent);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 3px 10px #6245d329;
+}
+.skills .row {
+  margin-bottom: 0.65rem;
+}
+.skill {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 27% 3rem;
+  gap: 0.75rem;
+  text-align: left;
+  width: 100%;
+  padding: 0.38rem 0;
+  align-items: center;
+  font-size: 0.9rem;
+}
+.skill:hover {
+  color: var(--accent);
+}
+.skill b {
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-align: right;
+  font-weight: 500;
+}
+.track {
+  background: #eceef7;
+  height: 6px;
+  border-radius: 6px;
+}
+.track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #8875f2;
+}
+.ok {
+  color: var(--good);
+}
+.miss {
+  color: var(--warning);
+}
+.verdict {
+  font-weight: 650;
+  font-size: 1.15rem;
+}
+.coach,
+.excerpt {
+  margin: 1.1rem 0;
+  background: #f3f2ff;
+  padding: 1.1rem 1.2rem;
+  border-radius: 13px;
+}
+.coach b,
+.excerpt b {
+  color: #5341be;
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+.excerpt {
+  background: #f6f7fc;
+  font-size: 0.93rem;
+  color: #565d7b;
+}
+.excerpt b {
+  font-size: 0.85rem;
+}
+details {
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  padding: 0.9rem 0;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.96rem;
+}
+summary::marker {
+  color: var(--accent);
+}
+.review p,
+details p,
+#content p {
+  margin: 0.65rem 0;
+}
+.review .i {
+  margin-right: 0.45rem;
+}
+.route {
+  margin-top: 1rem;
+  color: #5341be;
+  font-size: 0.95rem;
+}
+dialog {
+  margin: auto;
+  border: 0;
+  max-height: 87vh;
+  width: min(92%, 530px);
+  padding: 1.6rem;
+}
+dialog::backdrop,
+#loading {
+  background: #171d4544;
+  backdrop-filter: blur(4px);
+}
+#content {
+  padding-top: 0.7rem;
+}
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+}
+.wait {
+  border-radius: 18px;
+  background: white;
+  padding: 1.5rem;
+  max-width: 90%;
+  gap: 1.1rem;
+  box-shadow: 0 12px 55px #14104422;
+}
+.wait i {
+  width: 31px;
+  height: 31px;
+  flex: none;
+  border: 3px solid #e1dcff;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.wait small {
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+#toast {
+  position: fixed;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  padding: 0.85rem 1.2rem;
+  background: #27283f;
+  color: white;
+  border-radius: 13px;
+  z-index: 12;
+  box-shadow: 0 6px 30px #14104425;
+}
+@media (max-width: 1050px) {
+  .feature {
+    padding: 2rem;
+  }
+  .art {
+    right: 6%;
+    width: 25%;
+    top: 20%;
+  }
+  .feature p {
+    max-width: 17rem;
+  }
+  .layout,
+  .choices {
+    gap: 1rem;
+  }
+  .panel {
+    padding: 1.25rem;
+  }
+  .paper {
+    padding: 1.55rem;
+  }
+}
+@media (max-width: 900px) {
+  .art {
+    display: none;
+  }
+  .choices,
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(306px, 0.8fr);
+  }
+  .cta {
+    gap: 0.7rem;
+  }
+  .white {
+    padding: 0.6rem 1rem;
+  }
+  .steps {
+    padding: 1.15rem 0.9rem;
+    gap: 0.5rem;
+  }
+}
+@media (max-width: 780px) {
+  .choices,
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .art {
+    display: block;
+    top: 20%;
+    right: 10%;
+  }
+  .home {
+    padding: 1.7rem 0;
+  }
+  .choices {
+    margin: 1.3rem 0 1.5rem;
+  }
+  .intro p {
+    font-size: 0.93rem;
+  }
+  .nav {
+    height: 64px;
+  }
+  .brand {
+    font-size: 1.25rem;
+    gap: 0.4rem;
+  }
+  .brand img {
+    width: 31px;
+    height: 31px;
+  }
+  #navigation {
+    gap: 1rem;
+  }
+  .drop {
+    padding: 1.55rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    text-align: left;
+    column-gap: 0.8rem;
+  }
+  .drop h2 {
+    margin: 0;
+    font-size: 1.07rem;
+  }
+  .drop p,
+  .upload {
+    display: none;
+  }
+  .drop button {
+    min-width: auto;
+    grid-column: 2;
+    grid-row: 1/3;
+    margin: 0;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.92rem;
+    min-height: 43px;
+  }
+  .drop small {
+    font-size: 0.78rem;
+  }
+  .heading {
+    padding: 1.35rem 0 1rem;
+  }
+  .heading h1 {
+    font-size: 1.35rem;
+  }
+  .blank {
+    padding: 1.3rem;
+  }
+  .heading small {
+    font-size: 0.8rem;
+  }
+  .panel {
+    padding: 1.25rem;
+  }
+  .layout {
+    padding-bottom: 1.5rem;
+  }
+  .paper {
+    padding: 1.3rem;
+  }
+  .steps {
+    padding: 1.1rem 1.3rem;
+  }
+  .paper h3 {
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+  .answer {
+    padding: 0.8rem;
+    gap: 0.75rem;
+  }
+  .answer b {
+    width: 28px;
+    height: 28px;
+  }
+  .answers {
+    gap: 0.65rem;
+  }
+  .full {
+    margin-top: 1.2rem;
+  }
+  .feature {
+    padding: 1.7rem;
+  }
+  .feature h2 {
+    margin-top: 0.95rem;
+  }
+  .feature p {
+    max-width: 60%;
+  }
+  .cta {
+    margin-top: 1.2rem;
+    gap: 1rem;
+  }
+  .intro h1 {
+    font-size: 1.65rem;
+  }
+  .recent h2 {
+    font-size: 1.05rem;
+  }
+  .engine {
+    padding: 0.35rem 0.6rem;
+  }
+}
+@media (max-width: 560px) {
+  .art {
+    right: 7%;
+    width: 26%;
+    top: 32%;
+  }
+  .base {
+    transform: translateZ(-50px);
+  }
+  .mid {
+    transform: translateZ(-25px);
+  }
+  .feature h2 {
+    font-size: clamp(1.65rem, 7.1vw, 2.15rem);
+  }
+  .feature p {
+    max-width: 70%;
+    font-size: 0.88rem;
+  }
+  .feature {
+    padding: 1.4rem;
+  }
+  .cta span,
+  .eyebrow {
+    font-size: 0.83rem;
+  }
+  .blank {
+    font-size: 0.9rem;
+  }
+  .plain {
+    font-size: 0.875rem;
+  }
+  .plain .i {
+    width: 1rem;
+  }
+  .nav:has([data-do="history"]) .engine {
+    font-size: 0;
+    gap: 0;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+  #navigation {
+    gap: 0.75rem;
+  }
+  .steps span {
+    font-size: 0.87rem;
+    gap: 0.28rem;
+  }
+  .steps .i {
+    width: 1rem;
+  }
+  dialog {
+    padding: 1.2rem;
+  }
+  .course {
+    padding: 1rem;
+  }
+  .small-logo {
+    display: none;
+  }
+  .paper {
+    padding: 1.05rem;
+  }
+  .heading h1 {
+    font-size: 1.19rem;
+  }
+  .answer {
+    line-height: 1.45;
+  }
+}
+@media (max-width: 380px) {
+  .nav:has([data-do="history"]) .plain .i {
+    display: none;
+  }
+  .art {
+    right: 6%;
+    top: 39%;
+    width: 23%;
+  }
+  .feature {
+    padding: 1.25rem;
+  }
+  .drop {
+    padding: 1.4rem 1.15rem;
+  }
+  .drop h2 {
+    font-size: 0.98rem;
+  }
+  .drop small {
+    font-size: 0.75rem;
+  }
+  .steps {
+    padding: 1rem 0.8rem;
+  }
+  .cta {
+    gap: 0.65rem;
+  }
+}
+
+.modebar {
+  display: flex;
+  gap: 1.65rem;
+  margin-top: 1.05rem;
+  border-bottom: 1px solid #dddfee;
+}
+.mode {
+  position: relative;
+  color: #666c88;
+  min-height: 45px;
+  padding: 0 0.3rem 0.65rem;
+  text-align: center;
+  white-space: nowrap;
+}
+.mode[aria-current],
+.mode:hover {
+  color: var(--accent);
+  font-weight: 600;
+}
+.mode[aria-current]:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 4px;
+}
+.mode b {
+  background: #e9e5ff;
+  font-size: 0.8rem;
+  min-width: 1.36rem;
+  line-height: 1.36rem;
+  color: #5437be;
+  border-radius: 1rem;
+}
+.studyPage {
+  padding-bottom: 3rem;
+}
+.studyPage small,
+.studyPage p,
+.revisionNote {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.studyPage .primary {
+  min-height: 44px;
+  font-size: 0.95rem;
+  padding: 0.6rem 1rem;
+  white-space: nowrap;
+}
+.bookbar,
+.filters,
+.finishFirst,
+.why,
+.revisionNote,
+.proof b {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.bookbar,
+.finishFirst {
+  justify-content: space-between;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+.filters {
+  background: #eaeaf5;
+  border-radius: 13px;
+  padding: 4px;
+  gap: 0.15rem;
+}
+.filter {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0.38rem 1.1rem;
+  border-radius: 10px;
+}
+.filter[aria-pressed="true"] {
+  background: white;
+  color: var(--accent);
+  box-shadow: 0 2px 7px #33305913;
+}
+.bookgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+.error-item {
+  padding: 1.6rem;
+}
+.error-item h3 {
+  margin: 1rem 0;
+  font-size: 1.12rem;
+  line-height: 1.7;
+}
+.error-item .tag {
+  font-size: 0.9rem;
+}
+.error-item .row:last-child {
+  margin-top: 1rem;
+}
+.error-item .review .miss {
+  color: var(--warning);
+}
+.error-item .review .ok {
+  color: var(--good);
+}
+.why,
+.revisionNote {
+  background: #f5f3ff;
+  padding: 0.7rem 1rem;
+  color: #5842be;
+  border-radius: 12px;
+  font-size: 0.94rem;
+  margin-top: 0.75rem;
+  align-items: flex-start;
+}
+.why .i,
+.revisionNote .i {
+  margin-top: 0.18rem;
+}
+.emptyStudy {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 3.6rem 1.4rem;
+  gap: 0.75rem;
+}
+.emptyStudy .primary {
+  margin-top: 0.45rem;
+}
+.emptyStudy .upload {
+  display: grid;
+}
+.consultgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+  align-items: start;
+  gap: 1.35rem;
+}
+.qaForm {
+  padding: 1.75rem;
+}
+.qaForm > p {
+  margin: 0.5rem 0 1rem;
+}
+#askField {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  resize: vertical;
+  padding: 1rem;
+  border: 1.5px solid #dadcee;
+  border-radius: 14px;
+  background: #fcfcff;
+  display: block;
+  margin-bottom: 0.9rem;
+  min-height: 108px;
+}
+#askField:focus {
+  outline: 3px solid #eae7ff;
+  border-color: #8c79fc;
+}
+#askField::placeholder {
+  color: #777d97;
+}
+.suggestions {
+  display: grid;
+  gap: 0.6rem;
+}
+.suggestions h2 {
+  margin-bottom: 0.4rem;
+}
+.hint {
+  display: block;
+  text-align: left;
+  line-height: 1.6;
+  font-size: 0.94rem;
+  color: #453782;
+  background: #f5f4ff;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  white-space: normal;
+}
+.hint:hover {
+  background: #ebe7ff;
+}
+#qaResults:not(:empty) {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.3rem;
+}
+.exchange h3 {
+  font-size: 1.06rem;
+  margin-bottom: 0.55rem;
+}
+.replyText {
+  line-height: 1.85;
+  color: #353a59;
+  white-space: pre-line;
+}
+.proof {
+  background: #f6f7fc;
+  border-radius: 14px;
+  padding: 0.2rem 1.15rem;
+  margin-top: 1rem;
+}
+.proof > div {
+  padding: 0.9rem 0;
+}
+.proof > div + div {
+  border-top: 1px solid var(--line);
+}
+.proof b {
+  font-size: 0.87rem;
+  color: #5842be;
+  margin-bottom: 0.3rem;
+}
+.proof p {
+  color: #4b526e;
+}
+.previous h2 {
+  margin-bottom: 0.6rem;
+}
+.previous details:last-child {
+  border: 0;
+}
+.previous .reply {
+  padding-bottom: 0.9rem;
+}
+.qaInfo {
+  padding: 0 0.5rem;
+}
+@media (max-width: 800px) {
+  .consultgrid {
+    grid-template-columns: 1fr;
+  }
+  .modebar {
+    gap: 0.75rem;
+    justify-content: space-between;
+    margin-top: 0.85rem;
+  }
+  .mode {
+    font-size: 0.96rem;
+    min-height: 41px;
+    padding: 0 0.15rem 0.55rem;
+    gap: 0.3rem;
+  }
+  .qaForm,
+  .error-item {
+    padding: 1.25rem;
+  }
+  .bookbar {
+    gap: 0.65rem;
+  }
+  .studyPage {
+    padding-bottom: 1.5rem;
+  }
+  .heading {
+    padding: 1.25rem 0 1.05rem;
+  }
+}
+@media (max-width: 560px) {
+  .mode .i {
+    display: none;
+  }
+  .modebar {
+    gap: 0.25rem;
+  }
+  .mode {
+    font-size: 0.9rem;
+    gap: 0.15rem;
+  }
+  .mode b {
+    font-size: 0.75rem;
+    min-width: 1.15rem;
+    line-height: 1.15rem;
+  }
+  .qaForm > p,
+  .bookbar p,
+  .qaForm small {
+    font-size: 0.85rem;
+  }
+  .qaForm,
+  .error-item {
+    padding: 1.1rem;
+  }
+  .error-item .row {
+    flex-wrap: wrap;
+  }
+  .bookbar {
+    margin-bottom: 1rem;
+  }
+  .emptyStudy {
+    padding: 2.2rem 1rem;
+  }
+  .qaForm .i {
+    width: 1.1rem;
+  }
+  .studyPage .primary {
+    font-size: 0.9rem;
+  }
+  .consultgrid {
+    gap: 1rem;
+  }
+}
+@media (max-width: 350px) {
+  .mode {
+    font-size: 0.85rem;
+    padding-inline: 0;
+  }
+  .mode b {
+    min-width: 1rem;
+    line-height: 1rem;
+  }
+}
+
+.report-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(340px, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "recent plan" "recent mastery";
+  align-items: start;
+  gap: 1.3rem;
+  padding-bottom: 3rem;
+  font-variant-numeric: tabular-nums;
+}
+.report-view .card {
+  padding: 1.5rem;
+  min-width: 0;
+}
+.report-view .row {
+  flex-wrap: wrap;
+}
+.report-view small {
+  font-size: 0.875rem;
+}
+.report-view .card > small {
+  margin-top: 1.1rem;
+}
+.report-recent {
+  grid-area: recent;
+}
+.report-plan {
+  grid-area: plan;
+  background: linear-gradient(115deg, #fff 8%, #f0edff);
+  border-color: #dfdafb;
+}
+.report-plan h3 {
+  color: #5036c1;
+  font-size: 1.45rem;
+  margin: 0.85rem 0 0.35rem;
+}
+.report-plan p {
+  color: #515675;
+}
+.report-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 1.2rem;
+}
+.report-action span,
+.report-download {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #5542b2;
+}
+.report-action .primary {
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+}
+.report-download {
+  background: var(--lav);
+  border-radius: 10px;
+  min-height: 42px;
+  padding: 0.45rem 0.95rem;
+}
+.report-download:hover {
+  background: #e3dffc;
+}
+.report-dials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 196px), 1fr));
+  gap: 1.1rem;
+  margin: 1.6rem 0 1.9rem;
+}
+.report-stat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  --tone: var(--accent);
+}
+.report-stat + .report-stat {
+  --tone: var(--good);
+}
+.report-dial {
+  display: grid;
+  place-items: center;
+  width: clamp(4.5rem, 7.3vw, 5.6rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--tone) var(--fill), #eef0f8 0);
+}
+.report-dial strong {
+  width: 82%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: var(--tone);
+  font-size: 1.16rem;
+  letter-spacing: -0.04em;
+  border-radius: 50%;
+  background: white;
+}
+.report-recent table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  text-align: center;
+}
+.report-recent caption {
+  font-weight: 600;
+  text-align: left;
+  padding-bottom: 0.65rem;
+}
+.report-recent th:first-child {
+  text-align: left;
+  width: 51%;
+}
+.report-recent th,
+.report-recent td {
+  padding: 0.75rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+}
+.report-recent thead th {
+  font-size: 0.9rem;
+  color: var(--muted);
+  background: #f7f8fc;
+  border: none;
+}
+.report-recent thead th:first-child {
+  border-radius: 9px 0 0 9px;
+}
+.report-recent thead th:last-child {
+  border-radius: 0 9px 9px 0;
+}
+.report-mastery {
+  grid-area: mastery;
+}
+.report-level,
+.report-mastery p {
+  margin-top: 1rem;
+}
+.report-level .row {
+  flex-wrap: nowrap;
+  margin-bottom: 0.45rem;
+}
+.report-level b {
+  color: var(--accent);
+}
+.report-level .track {
+  display: block;
+  height: 8px;
+}
+.report-level small {
+  display: inline-block;
+  margin-left: 0.3rem;
+}
+.report-empty {
+  text-align: center;
+  padding: 3.5rem 1rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+.report-empty p {
+  color: var(--muted);
+}
+@media (max-width: 930px) {
+  .report-view .card {
+    padding: 1.15rem;
+  }
+  .report-view {
+    gap: 1rem;
+  }
+}
+@media (max-width: 780px) {
+  .report-view {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "recent" "plan" "mastery";
+  }
+}
+@media (max-width: 520px) {
+  .report-view h2 {
+    font-size: 1.05rem;
+  }
+  .report-dials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 1.2rem 0;
+  }
+  .report-stat {
+    flex-direction: column;
+    gap: 0.45rem;
+    text-align: center;
+  }
+  .report-stat b {
+    font-size: 0.94rem;
+  }
+  .report-download {
+    padding: 0.4rem 0.55rem;
+  }
+  .report-recent th,
+  .report-recent td {
+    padding: 0.7rem 0.18rem;
+    font-size: 0.93rem;
+  }
+  .report-recent th:first-child {
+    width: 47%;
+  }
+  .report-recent table {
+    white-space: normal;
+  }
+  .report-view .card {
+    padding: 1rem;
+  }
+  .report-plan h3 {
+    font-size: 1.25rem;
+  }
+}
+</style></head>
+  <body><svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol viewBox="0 0 24 24" id="CodeXml"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol>
+<symbol viewBox="0 0 24 24" id="History"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+<symbol viewBox="0 0 24 24" id="RotateCcw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol viewBox="0 0 24 24" id="Send"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+<symbol viewBox="0 0 24 24" id="ArrowRight"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="Check"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol viewBox="0 0 24 24" id="CheckCheck"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></symbol>
+<symbol viewBox="0 0 24 24" id="X"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol viewBox="0 0 24 24" id="CircleHelp"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+<symbol viewBox="0 0 24 24" id="Info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+<symbol viewBox="0 0 24 24" id="ChevronRight"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="ChevronDown"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="GitFork"><circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/><path d="M12 12v3"/></symbol>
+<symbol viewBox="0 0 24 24" id="Network"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+<symbol viewBox="0 0 24 24" id="ChartNoAxesCombined"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></symbol>
+<symbol viewBox="0 0 24 24" id="ChartSpline"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7"/></symbol>
+<symbol viewBox="0 0 24 24" id="Target"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol viewBox="0 0 24 24" id="ListOrdered"><path d="M11 5h10"/><path d="M11 12h10"/><path d="M11 19h10"/><path d="M4 4h1v5"/><path d="M4 9h2"/><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/></symbol>
+<symbol viewBox="0 0 24 24" id="Flag"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></symbol>
+<symbol viewBox="0 0 24 24" id="Hash"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></symbol>
+<symbol viewBox="0 0 24 24" id="Brackets"><path d="M16 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-3"/><path d="M8 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3"/></symbol>
+<symbol viewBox="0 0 24 24" id="Binary"><rect x="14" y="14" width="4" height="6" rx="2"/><rect x="6" y="4" width="4" height="6" rx="2"/><path d="M6 20h4"/><path d="M14 10h4"/><path d="M6 14h2v6"/><path d="M14 4h2v6"/></symbol>
+<symbol viewBox="0 0 24 24" id="Box"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+<symbol viewBox="0 0 24 24" id="Code"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="Copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol viewBox="0 0 24 24" id="Lightbulb"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+<symbol viewBox="0 0 24 24" id="Sparkles"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+<symbol viewBox="0 0 24 24" id="BrainCircuit"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M16 8V5a2 2 0 0 1 2-2"/><circle cx="16" cy="13" r=".5"/><circle cx="18" cy="3" r=".5"/><circle cx="20" cy="21" r=".5"/><circle cx="20" cy="8" r=".5"/></symbol>
+<symbol viewBox="0 0 24 24" id="Search"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+<symbol viewBox="0 0 24 24" id="BookOpen"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+<symbol viewBox="0 0 24 24" id="Layers"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+<symbol viewBox="0 0 24 24" id="WandSparkles"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></symbol>
+<symbol viewBox="0 0 24 24" id="Pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+<symbol viewBox="0 0 24 24" id="LineChart"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+<symbol viewBox="0 0 24 24" id="Waypoints"><path d="m10.586 5.414-5.172 5.172"/><path d="m18.586 13.414-5.172 5.172"/><path d="M6 12h12"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="12" r="2"/></symbol>
+<symbol viewBox="0 0 24 24" id="CircleCheck"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol viewBox="0 0 24 24" id="CircleX"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="ListChecks"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></symbol>
+<symbol viewBox="0 0 24 24" id="ScanSearch"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></symbol>
+<symbol viewBox="0 0 24 24" id="MoveRight"><path d="M18 8L22 12L18 16"/><path d="M2 12H22"/></symbol>
+<symbol viewBox="0 0 24 24" id="FlaskConical"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol>
+<symbol viewBox="0 0 24 24" id="Zap"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+<symbol viewBox="0 0 24 24" id="Unplug"><path d="m19 5 3-3"/><path d="m2 22 3-3"/><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="Cable"><path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z"/><path d="M17 21v-2"/><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10"/><path d="M21 21v-2"/><path d="M3 5V3"/><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z"/><path d="M7 5V3"/></symbol>
+<symbol viewBox="0 0 24 24" id="Bot"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+<symbol viewBox="0 0 24 24" id="Route"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+<symbol viewBox="0 0 24 24" id="Clock3"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></symbol>
+<symbol viewBox="0 0 24 24" id="Forward"><path d="m15 17 5-5-5-5"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/></symbol>
+<symbol viewBox="0 0 24 24" id="GraduationCap"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+<symbol viewBox="0 0 24 24" id="RefreshCw"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+<symbol viewBox="0 0 24 24" id="Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+<symbol viewBox="0 0 24 24" id="Scan"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></symbol>
+<symbol viewBox="0 0 24 24" id="Eye"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol viewBox="0 0 24 24" id="PenLine"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
+</svg>
+    <header>
+      <div class="wrap nav">
+        <button class="brand" data-do="home" aria-label="LearnTrace 课程库">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzg4NzRmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU3NDVlMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjEyIiBmaWxsPSJ1cmwoI2EpIi8+PHBhdGggZD0iTTcgMTJMMTguNyAxOC4yVjMxTDcgMjQuNVoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMzMgMTJMMjEuMyAxOC4yVjMxTDMzIDI0LjVaIiBmaWxsPSIjZDBjYWZmIi8+PHBhdGggZD0iTTEwIDkuNUwyMCA0LjVMMzAgOS41TDIwIDE0LjhaIiBmaWxsPSIjZmZmIi8+PC9zdmc+DQo=" alt="" width="37" height="37" /><span
+            >Learn<em>Trace</em></span
+          >
+        </button>
+        <div id="navigation"></div>
+      </div>
+    </header>
+    <main class="wrap" id="view"></main>
+    <dialog id="modal" aria-labelledby="modalTitle">
+      <div class="row">
+        <h2 id="modalTitle"></h2>
+        <button class="icon" data-do="close" aria-label="关闭">
+          <svg class="i"><use href="#X" /></svg>
+        </button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="loading" role="status" hidden>
+      <div class="wait">
+        <i></i>
+        <div><b id="operation"></b><small id="progress"></small></div>
+      </div>
+    </div>
+    <div id="toast" role="alert" hidden></div>
+    <input type="file" id="ppt" accept=".pptx" hidden />
+  <script>"use strict"; const classroomAPI=(function config(){
+ let address;
+ let last=0;
+ async function endpoint(){
+  if(address&&Date.now()-last<55000)return address;
+  const res=await fetch("./endpoint.json?v="+Math.floor(Date.now()/30000),{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
+  if(!res.ok)throw new Error("课堂地址暂时无法读取。");
+  const info=await res.json();
+  if(!(Date.parse(info.expires)>Date.now())||!/^https:\/\/[a-z0-9-]+\.(?:app\.)?lhr\.life$/.test(info.url))throw new Error("本次课堂服务已结束。");
+  address=info.url;last=Date.now();return address;
+ }
+ return async function send(path,options){
+  const base=await endpoint();
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),100000);
+  try {
+    const r=await fetch(base+path,{...options,credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:ctrl.signal});
+    if(!r.headers.get("Content-Type")?.toLowerCase().includes("application/json")){last=0;throw new Error("课堂服务暂时无法连接。")}
+    return r;
+  }catch(e){last=0;throw e}
+  finally{clearTimeout(timer)}
+ }
+})();
+// Browser-only PPTX importer. Reads selected XML parts in memory, never fetches links.
+(() => {
+  "use strict";
+
+  const MiB = 1024 * 1024;
+  const unsupported = "当前浏览器不支持本地解压课件，请用新版 Chrome、Edge 或 Safari 打开此网页。";
+  const invalid = "课件已损坏或结构不完整，请用 PowerPoint 重新另存为 .pptx 后上传。";
+  const format = "请上传标准的 .pptx 课件，不支持 .ppt、启用宏或加密的文件。";
+  const unsafe = "课件含不安全的路径、链接或 XML 声明，请重新另存为 .pptx。";
+  const large = "课件解压后过大或结构过于复杂，请拆分课件后上传。";
+  const P = "http://schemas.openxmlformats.org/presentationml/2006/main";
+  const A = "http://schemas.openxmlformats.org/drawingml/2006/main";
+  const R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+  const strict = "http://purl.oclc.org/ooxml/";
+  const CT = "http://schemas.openxmlformats.org/package/2006/content-types";
+  const REL = "http://schemas.openxmlformats.org/package/2006/relationships";
+
+  class ImportError extends Error {}
+  function check(condition, message = invalid) {
+    if (!condition) throw new ImportError(message);
+  }
+
+  const crcTable = Uint32Array.from({ length: 256 }, (_, byte) => {
+    for (let bit = 0; bit < 8; bit++) byte = (byte >>> 1) ^ ((byte & 1) ? 0xedb88320 : 0);
+    return byte;
+  });
+
+  function crc32(data) {
+    let crc = -1;
+    for (let i = 0; i < data.length; i++) crc = (crc >>> 8) ^ crcTable[(crc ^ data[i]) & 255];
+    return (crc ^ -1) >>> 0;
+  }
+
+  function safePath(name) {
+    return name && !/[\\:\x00-\x1f]/.test(name)
+      && name.replace(/\/$/, "").split("/").every(s => s && s !== "." && s !== "..");
+  }
+
+  async function inflate(data, size) {
+    // Feed bounded chunks and stop as soon as a forged size would be exceeded.
+    let offset = 0;
+    const stream = new ReadableStream({
+      pull(controller) {
+        if (offset === data.length) return controller.close();
+        const chunk = data.subarray(offset, offset + 4096);
+        offset += chunk.length;
+        controller.enqueue(chunk);
+      }
+    }).pipeThrough(new DecompressionStream("deflate-raw"));
+    const reader = stream.getReader();
+    const output = new Uint8Array(size);
+    let pos = 0;
+    try {
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        check(pos + value.length <= size, large);
+        output.set(value, pos);
+        pos += value.length;
+      }
+    } finally {
+      await reader.cancel().catch(() => {});
+    }
+    check(pos === size);
+    return output;
+  }
+
+  function archive(buffer) {
+    const bytes = new Uint8Array(buffer);
+    const view = new DataView(buffer);
+    const u16 = i => view.getUint16(i, true);
+    const u32 = i => view.getUint32(i, true);
+    const utf8 = new TextDecoder("utf-8", { fatal: true });
+    const nameAt = (i, n) => utf8.decode(bytes.subarray(i, i + n));
+    check(bytes.length >= 22 && u32(0) === 0x04034b50, format);
+    let end = bytes.length - 22;
+    const stop = Math.max(0, end - 65535);
+    while (end >= stop && !(u32(end) === 0x06054b50 && end + 22 + u16(end + 20) === bytes.length)) end--;
+    check(end >= stop);
+    const count = u16(end + 10);
+    const directory = u32(end + 16);
+    check(u32(end + 4) === 0 && u16(end + 8) === count);
+    check(count <= 4096 && u32(end + 12) <= 2 * MiB, large);
+    check(directory + u32(end + 12) === end);
+    const members = new Map();
+    let pos = directory, total = 0;
+    for (let i = 0; i < count; i++) {
+      check(pos + 46 <= end && u32(pos) === 0x02014b50);
+      const flags = u16(pos + 8), method = u16(pos + 10), crc = u32(pos + 16);
+      const packed = u32(pos + 20), size = u32(pos + 24), offset = u32(pos + 42);
+      const length = u16(pos + 28);
+      const next = pos + 46 + length + u16(pos + 30) + u16(pos + 32);
+      check(next <= end && offset + 30 <= directory && u16(pos + 34) === 0);
+      const name = nameAt(pos + 46, length);
+      check(safePath(name) && !members.has(name), unsafe);
+      check(!(flags & 1) && (method === 0 || method === 8) && !/vbaproject\.bin$/i.test(name), format);
+      total += size;
+      check(total <= 128 * MiB, large);
+      members.set(name, { offset, flags, method, packed, size, crc });
+      pos = next;
+    }
+    check(pos === end);
+    check(members.has("[Content_Types].xml"), format);
+
+    return async function xml(path) {
+      const entry = members.get(path);
+      check(entry);
+      const { offset, flags, method, packed, size, crc } = entry;
+      check(size <= 4 * MiB, large);
+      check(u32(offset) === 0x04034b50 && u16(offset + 6) === flags && u16(offset + 8) === method);
+      const length = u16(offset + 26);
+      const start = offset + 30 + length + u16(offset + 28);
+      check(start + packed <= directory && nameAt(offset + 30, length) === path);
+      const raw = bytes.subarray(start, start + packed);
+      const data = method === 8 ? await inflate(raw, size) : raw;
+      check(data.length === size && crc32(data) === crc);
+      const encoding = data[0] === 255 && data[1] === 254 ? "utf-16le"
+        : data[0] === 254 && data[1] === 255 ? "utf-16be" : "utf-8";
+      const text = new TextDecoder(encoding, { fatal: true }).decode(data);
+      check(!/<!DOCTYPE|<!ENTITY|\x00/i.test(text), unsafe);
+      let tags = 0;
+      for (let i = text.indexOf("<"); i !== -1; i = text.indexOf("<", i + 1)) {
+        if (text[i + 1] !== "/") check(++tags <= 80000, large);
+      }
+      const doc = new DOMParser().parseFromString(text, "application/xml");
+      check(doc.documentElement && !doc.getElementsByTagNameNS("*", "parsererror").length);
+      return doc.documentElement;
+    };
+  }
+
+  function is(node, ns, tag) {
+    return node && node.namespaceURI === ns && node.localName === tag;
+  }
+  function children(node, ns, tag) {
+    return node ? Array.from(node.children).filter(child => is(child, ns, tag)) : [];
+  }
+  function child(node, ns, tag) {
+    return children(node, ns, tag)[0];
+  }
+
+  function paragraphs(body, a) {
+    return children(body, a, "p").map(para => {
+      const parts = [];
+      for (const run of para.children) {
+        if (is(run, a, "br")) parts.push("\n");
+        else if (is(run, a, "r") || is(run, a, "fld")) parts.push(child(run, a, "t")?.textContent || "");
+      }
+      return parts.join("").trim();
+    }).filter(Boolean).join("\n");
+  }
+
+  function readPage(root, p, a, page) {
+    const tree = child(child(root, p, "cSld"), p, "spTree");
+    check(is(root, p, "sld") && tree);
+    let title = "";
+    const blocks = [];
+    function visit(container, depth) {
+      check(depth <= 100, large);
+      for (const node of container.children) {
+        if (is(node, p, "sp")) {
+          const text = paragraphs(child(node, p, "txBody"), a);
+          if (!text) continue;
+          blocks.push(text);
+          const props = child(child(node, p, "nvSpPr"), p, "nvPr");
+          const type = child(props, p, "ph")?.getAttribute("type");
+          if (!title && (type === "title" || type === "ctrTitle")) title = text;
+        } else if (is(node, a, "tbl")) {
+          for (const row of children(node, a, "tr")) {
+            const cells = children(row, a, "tc").map(cell => paragraphs(child(cell, a, "txBody"), a));
+            if (cells.some(Boolean)) blocks.push(cells.join("\t"));
+          }
+        } else if (node.childElementCount) {
+          visit(node, depth + 1);
+        }
+      }
+    }
+    visit(tree, 0);
+    const text = blocks.join("\n");
+    title = (title || text).split("\n", 1)[0].slice(0, 120).trim();
+    return { page, title, text };
+  }
+
+  async function extract(xml) {
+    const types = await xml("[Content_Types].xml");
+    check(children(types, CT, "Override").some(t => t.getAttribute("PartName") === "/ppt/presentation.xml"
+      && t.getAttribute("ContentType") === "application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"), format);
+    const pres = await xml("ppt/presentation.xml");
+    const p = pres.namespaceURI;
+    check(pres.localName === "presentation" && (p === P || p === strict + "presentationml/main"));
+    const a = p === P ? A : strict + "drawingml/main";
+    const r = p === P ? R : strict + "officeDocument/relationships";
+    const ids = children(child(pres, p, "sldIdLst"), p, "sldId");
+    check(ids.length <= 250, "课件最多支持 250 页，请拆分后上传。");
+    const rels = await xml("ppt/_rels/presentation.xml.rels");
+    const links = new Map();
+    for (const rel of children(rels, REL, "Relationship")) {
+      const key = rel.getAttribute("Id");
+      check(key && !links.has(key));
+      links.set(key, rel);
+    }
+    const used = new Set(), pages = [];
+    let total = 0;
+    for (const id of ids) {
+      const link = links.get(id.getAttributeNS(r, "id"));
+      check(link);
+      check(link.getAttribute("Type") === r + "/slide"
+        && (link.getAttribute("TargetMode") || "Internal") === "Internal", unsafe);
+      const target = link.getAttribute("Target");
+      check(target);
+      const path = target.startsWith("/") ? target.slice(1) : "ppt/" + target;
+      check(safePath(path) && path.startsWith("ppt/slides/") && path.endsWith(".xml"), unsafe);
+      check(!used.has(path));
+      used.add(path);
+      const page = readPage(await xml(path), p, a, pages.length + 1);
+      total += page.text.length;
+      check(total <= 500000, "课件文字超过 50 万字符，请拆分后上传。");
+      pages.push(page);
+    }
+    check(total > 0, "课件中没有可提取的文字。纯图片课件请先识别文字，或上传含文本的 .pptx。");
+    return pages;
+  }
+
+  window.parsePptx = async function parsePptx(file) {
+    check(file && file.size > 0, format);
+    check(file.size <= 25 * MiB, "请上传不超过 25 MB 的 .pptx 课件。");
+    try {
+      check(typeof file.arrayBuffer === "function" && typeof DOMParser === "function"
+        && typeof ReadableStream === "function" && typeof TextDecoder === "function", unsupported);
+      new DecompressionStream("deflate-raw");
+    } catch {
+      throw new ImportError(unsupported);
+    }
+    try {
+      return await extract(archive(await file.arrayBuffer()));
+    } catch (error) {
+      if (error instanceof ImportError) throw error;
+      throw new ImportError(invalid);
+    }
+  };
+})();
+
+;
+"use strict";
+
+// The server updates mastery after every choice, even before a probe is complete.
+// Recent accuracy is computed solely from completed rounds, never from those estimates.
+function reportData(s) {
+  const rounds = s.history
+    .filter((h) => h.answers[0]?.ok || h.answers[1])
+    .slice(0, 30);
+  const ready = ["main", "feedback"].includes(s.phase);
+  const pair = () => ({ total: 0, correct: 0 });
+  const totals = [pair(), pair()];
+  const bySkill = new Map();
+  for (const h of rounds) {
+    h.answers.forEach(({ skill, ok }, i) => {
+      if (!bySkill.has(skill)) bySkill.set(skill, [pair(), pair()]);
+      for (const item of [bySkill.get(skill)[i], totals[i]]) {
+        item.total++;
+        if (ok) item.correct++;
+      }
+    });
+  }
+  const recent = [...bySkill.entries()].sort(
+    ([, a], [, b]) => b[0].total - b[0].correct - (a[0].total - a[0].correct),
+  );
+  const estimates = ready
+    ? Object.keys(s.nodes)
+        .filter((k) => s.counts[k] > 0)
+        .sort((a, b) => s.mastery[a] - s.mastery[b])
+    : [];
+
+  // A later correct main answer supersedes an older recommendation.
+  const passed = new Set();
+  let plan;
+  for (const h of rounds) {
+    const [main, probe] = h.answers;
+    if (main.ok) {
+      passed.add(main.skill);
+      continue;
+    }
+    if (passed.has(main.skill)) continue;
+    const k =
+      h.result.certain && !passed.has(h.result.target)
+        ? h.result.target
+        : main.skill;
+    const observation = probe.ok
+      ? "主问题答错，追问答对。换个情境再试一次，确认能否独立判断。"
+      : k !== main.skill
+        ? "两次作答都未答对。先复习这个先修知识点，再回到原题。"
+        : "主问题和追问都未答对。对照课件，找出错选项与正确选项的关键区别。";
+    plan = {
+      k,
+      advice:
+        "第 " + h.round + " 轮「" + s.nodes[main.skill] + "」" + observation,
+    };
+    break;
+  }
+  if (!plan && rounds.length) {
+    const k = rounds.at(-1).answers[0].skill;
+    plan = {
+      k,
+      advice:
+        (totals[0].correct === rounds.length
+          ? "最近的主问题全部答对。"
+          : "之前答错的考点，后来都答对过。") +
+        "合上课件，换个场景再检验一次。",
+    };
+  }
+  return { rounds, totals, recent, estimates, plan, ready };
+}
+
+function reportRatio({ correct, total }) {
+  return total ? Math.round((100 * correct) / total) + "%" : "—";
+}
+function reportCount({ correct, total }) {
+  return total ? correct + " / " + total : "—";
+}
+function reportView(s) {
+  const { rounds, totals, recent, estimates, plan, ready } = reportData(s);
+  if (!rounds.length) {
+    return (
+      '<section class="card report-empty"><span class="upload">' +
+      icon("ChartSpline") +
+      "</span><h2>还没有完整的练习记录</h2><p>" +
+      (ready
+        ? "完成第一轮练习后，就能看到答题表现和复习建议。"
+        : "先完成本轮追问，报告会一起记录主问题和追问。") +
+      "</p></section>"
+    );
+  }
+  const dials = totals
+    .map(
+      (t, i) =>
+        '<div class="report-stat"><div class="report-dial" style="--fill:' +
+        (t.total ? reportRatio(t) : "0%") +
+        '"><strong>' +
+        reportRatio(t) +
+        "</strong></div><div><b>" +
+        (i ? "追问" : "主问题") +
+        "正确率</b><small>" +
+        (t.total ? t.total + " 道答对 " + t.correct + " 道" : "尚无追问") +
+        "</small></div></div>",
+    )
+    .join("");
+  const rows = recent
+    .map(
+      ([k, [first, probe]]) =>
+        '<tr><th scope="row">' +
+        esc(s.nodes[k]) +
+        "</th><td>" +
+        reportCount(first) +
+        "</td><td>" +
+        reportCount(probe) +
+        "</td></tr>",
+    )
+    .join("");
+  const mastery = ready
+    ? estimates
+        .map((k) => {
+          const pct = progress(s, k);
+          return (
+            '<div class="report-level">' +
+            row(
+              "<span>" +
+                esc(s.nodes[k]) +
+                " <small>作答 " +
+                s.counts[k] +
+                " 次</small></span>",
+              "<b>" + pct + "</b>",
+            ) +
+            '<span class="track"><i style="width:' +
+            pct +
+            '"></i></span></div>'
+          );
+        })
+        .join("")
+    : "<p>完成本轮追问后更新累计估计。</p>";
+  return (
+    '<section class="report-view">' +
+    '<section class="card report-recent">' +
+    row(
+      "<h2>" +
+        icon("ChartNoAxesCombined") +
+        " 最近 " +
+        rounds.length +
+        " 轮</h2>",
+      btn("downloadReport", "导出报告 .md", "report-download"),
+    ) +
+    '<div class="report-dials">' +
+    dials +
+    "</div>" +
+    "<table><caption>各考点答对数 / 题数</caption><thead><tr><th>知识点</th><th>主问题</th><th>追问</th></tr></thead><tbody>" +
+    rows +
+    "</tbody></table><small>仅统计最近 30 轮内已完成的练习。破折号表示没有作答记录。</small></section>" +
+    '<section class="card report-plan"><h2>' +
+    icon("Target") +
+    " 建议复习</h2>" +
+    "<h3>" +
+    esc(s.nodes[plan.k]) +
+    "</h3><p>" +
+    esc(plan.advice) +
+    '</p><div class="report-action">' +
+    "<span>" +
+    icon("BookOpen") +
+    " " +
+    esc(s.refs[s.sources[plan.k]]) +
+    "</span>" +
+    (ready ? btn("focus", "专项练习", "primary", plan.k) : "") +
+    "</div></section>" +
+    '<section class="card report-mastery">' +
+    row(
+      "<h2>" + icon("ChartSpline") + " 累计掌握度</h2>",
+      btn("bkt", icon("Info"), "icon", "", 'aria-label="掌握度说明"'),
+    ) +
+    mastery +
+    (ready
+      ? "<small>依据本课程全部作答进行贝叶斯估计，含追问。仅列出已练过的知识点。</small>"
+      : "") +
+    "</section></section>"
+  );
+}
+
+function exportReport(s) {
+  const { rounds, totals, recent, estimates, plan, ready } = reportData(s);
+  if (!rounds.length) return;
+  // Keep course-derived text inline and prevent Markdown links, HTML and table injection.
+  const md = (value) =>
+    String(value)
+      .replace(/\s+/gu, " ")
+      .trim()
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/[\\|`*_[\]~#!$]/g, "\\$&");
+  const lines = [
+    "# " + md(s.title) + " · 个人学情报告",
+    "",
+    "导出日期 " + new Date().toLocaleDateString("zh-CN"),
+    "",
+    "## 最近 " + rounds.length + " 轮",
+    "",
+    "仅统计最近 30 轮内已完成的练习。破折号表示没有作答记录。",
+    "",
+    "| 知识点 | 主问题答对数 / 题数 | 追问答对数 / 题数 |",
+    "| --- | ---: | ---: |",
+    ...recent.map(
+      ([k, [m, p]]) =>
+        "| " +
+        md(s.nodes[k]) +
+        " | " +
+        reportCount(m) +
+        " | " +
+        reportCount(p) +
+        " |",
+    ),
+    "| **正确率** | " +
+      reportRatio(totals[0]) +
+      " | " +
+      reportRatio(totals[1]) +
+      " |",
+    "",
+    "## 建议复习",
+    "",
+    md(s.nodes[plan.k]) + " · " + md(s.refs[s.sources[plan.k]]),
+    "",
+    md(plan.advice),
+    "",
+    "## 累计掌握度",
+    "",
+    ...(ready
+      ? [
+          "根据本课程全部作答进行贝叶斯估计，含追问。仅列出已练过的知识点。",
+          "",
+          "| 知识点 | 作答次数 | 掌握度估计 |",
+          "| --- | ---: | ---: |",
+          ...estimates.map(
+            (k) =>
+              "| " +
+              md(s.nodes[k]) +
+              " | " +
+              s.counts[k] +
+              " | " +
+              progress(s, k) +
+              " |",
+          ),
+        ]
+      : ["完成本轮追问后更新累计估计。"]),
+    "",
+  ];
+  const link = document.createElement("a");
+  const url = URL.createObjectURL(
+    new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" }),
+  );
+  link.href = url;
+  link.download =
+    "LearnTrace-学情报告-" +
+    s.title.replace(/[\\/:*?"<>|\x00-\x1f]/gu, "_") +
+    ".md";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+;
+"use strict";
+const modes = [
+  ["learn", "Pencil", "随堂练习"],
+  ["book", "BookOpen", "错题本"],
+  ["report", "ChartNoAxesCombined", "学情报告"],
+  ["consult", "Sparkles", "课件答疑"],
+];
+
+let bookFilter = "pending",
+  draftQuestion = "";
+function courseNav(s, mode) {
+  const count = s.book.filter((x) => !x.resolved).length;
+  return (
+    '<nav aria-label="课程功能" class="modebar">' +
+    modes
+      .map(([id, ic, label]) =>
+        btn(
+          "tab",
+          icon(ic) +
+            label +
+            (id === "book" && count ? "<b>" + count + "</b>" : ""),
+          "mode",
+          id,
+          id === mode ? 'aria-current="page"' : "",
+        ),
+      )
+      .join("") +
+    "</nav>"
+  );
+}
+
+function reviewCard(s, entry) {
+  const { round, answer: a, result, attempts, resolved } = entry;
+  const ready = s.phase === "feedback" || s.phase === "main";
+  const ongoing = s.reviewOf === round && s.phase !== "feedback";
+  const action = ongoing
+    ? btn("tab", "继续这道题", "primary", "learn")
+    : btn(
+        "retry",
+        icon("RefreshCw") + (resolved ? "再练一次" : "换题复练"),
+        "primary",
+        round,
+        ready ? "" : "disabled",
+      );
+  return (
+    '<article class="card error-item">' +
+    row(
+      '<span class="tag">' + esc(s.nodes[a.skill]) + "</span>",
+      "<small>第 " + round + " 题 · " + esc(s.refs[a.page]) + "</small>",
+    ) +
+    "<h3>" +
+    esc(a.stem) +
+    "</h3>" +
+    '<div class="why">' +
+    icon(resolved ? "CircleCheck" : "ScanSearch") +
+    "<span>" +
+    esc(result.title) +
+    "</span></div>" +
+    "<details><summary>回顾选项与课件依据</summary>" +
+    review(a, s, false) +
+    "</details>" +
+    row(
+      "<small>" +
+        (resolved
+          ? "已答对变式题"
+          : attempts
+            ? "已复练 " + attempts + " 次"
+            : "尚未复练") +
+        "</small>",
+      action,
+    ) +
+    "</article>"
+  );
+}
+function mistakeView(s) {
+  const count = s.book.filter((x) => !x.resolved).length;
+  const entries = s.book.filter(
+    (x) => x.resolved === (bookFilter === "solved"),
+  );
+  const filters =
+    '<div class="filters">' +
+    [
+      ["pending", "待复练", count],
+      ["solved", "已订正", s.book.length - count],
+    ]
+      .map(([id, label, n]) =>
+        btn(
+          "filterBook",
+          label + " " + n,
+          "filter",
+          id,
+          'aria-pressed="' + (id === bookFilter) + '"',
+        ),
+      )
+      .join("") +
+    "</div>";
+  const empty =
+    bookFilter === "solved"
+      ? "答对一道变式题后，对应的原题会收进这里。"
+      : s.book.length
+        ? "待复练的错题都已订正。"
+        : "完成错题追问后，原题会自动收进这里。";
+  return (
+    '<div class="studyPage"><div class="bookbar">' +
+    filters +
+    "<p>同一考点换个情境，答对后自动标记为已订正。</p></div>" +
+    (["probe", "need_probe"].includes(s.phase)
+      ? '<div class="finishFirst">完成当前追问后就能开始复练。' +
+        btn("tab", "返回追问", "plain", "learn") +
+        "</div>"
+      : "") +
+    (entries.length
+      ? '<div class="bookgrid">' +
+        entries.map((entry) => reviewCard(s, entry)).join("") +
+        "</div>"
+      : '<div class="card emptyStudy"><div class="upload">' +
+        icon(bookFilter === "solved" ? "CheckCheck" : "BookOpen") +
+        "</div><h2>" +
+        (bookFilter === "solved" ? "暂无订正记录" : "暂无待复练题目") +
+        "</h2><p>" +
+        empty +
+        "</p>" +
+        btn("tab", "继续练习", "primary", "learn") +
+        "</div>") +
+    "</div>"
+  );
+}
+function questionsFor(s) {
+  if (s.demo)
+    return [
+      "GPT 和 BERT 能看到的上下文有什么区别？",
+      "为什么 LoRA 可以减少要训练的参数？",
+      "对话越来越长时，KV 缓存为什么会占用更多显存？",
+    ];
+  const keys = Object.keys(s.nodes);
+  const focus = s.question?.skill || s.result?.target || keys[0];
+  const prompts = ["请举例解释“" + s.nodes[focus] + "”的核心原理。"];
+  for (const k of keys.filter((k) => k !== focus).slice(0, 2)) {
+    prompts.push("课件是如何介绍“" + s.nodes[k] + "”的？");
+  }
+  if (prompts.length < 3) prompts.push("这份课件里最值得复习的知识点有哪些？");
+  return prompts;
+}
+function answerCard(s, item, question = true) {
+  return (
+    '<article class="exchange">' +
+    (question ? "<h3>" + esc(item.question) + "</h3>" : "") +
+    '<div class="reply">' +
+    '<div class="replyText">' +
+    esc(item.answer) +
+    "</div>" +
+    (item.citations.length
+      ? '<div class="proof">' +
+        item.citations
+          .map(
+            (c) =>
+              "<div><b>" +
+              icon("BookOpen") +
+              esc(s.refs[c.page]) +
+              (s.demo ? " · 课件摘要" : " · 课件原文") +
+              "</b><p>" +
+              esc(c.quote) +
+              "</p></div>",
+          )
+          .join("") +
+        "</div>"
+      : "<small>未找到可核实的课件依据。</small>") +
+    "</div></article>"
+  );
+}
+function consultView(s) {
+  const topics = questionsFor(s);
+  const suggestions =
+    '<div class="suggestions"><h2>' +
+    icon("Lightbulb") +
+    " 可以这样问</h2>" +
+    topics.map((t) => btn("suggest", esc(t), "hint", t)).join("") +
+    "</div>";
+  const source = s.demo ? "第 3、5、6 讲的知识摘要" : "这份课件中提取的文字";
+  return (
+    '<div class="studyPage consultgrid"><section class="card qaForm"><h2>' +
+    icon("Sparkles") +
+    " 向课件提问</h2><p>回答依据" +
+    source +
+    "。点击示例即可填入问题。</p>" +
+    '<form id="askForm"><textarea id="askField" aria-label="输入课件问题" rows="3" maxlength="280" required placeholder="写下你想了解的课程问题…">' +
+    esc(draftQuestion) +
+    "</textarea>" +
+    row(
+      "<small>问题会发给 DeepSeek，请勿填写隐私信息。</small>",
+      '<button class="primary" type="submit">' + icon("Send") + "提问</button>",
+    ) +
+    "</form>" +
+    '<div id="qaResults" aria-live="polite">' +
+    (s.discussions.length ? answerCard(s, s.discussions[0]) : "") +
+    '</div></section><aside><section class="card panel">' +
+    suggestions +
+    "</section>" +
+    (s.discussions.length > 1
+      ? '<section class="card panel previous"><h2>' +
+        icon("History") +
+        " 之前的问题</h2>" +
+        s.discussions
+          .slice(1)
+          .map(
+            (item) =>
+              "<details><summary>" +
+              esc(item.question) +
+              "</summary>" +
+              answerCard(s, item, false) +
+              "</details>",
+          )
+          .join("") +
+        "</section>"
+      : "") +
+    '<small class="qaInfo">每次独立回答，保留最近 8 次问答。引文按页核对，解释仍可能有误。</small></aside></div>'
+  );
+}
+document.addEventListener("submit", (event) => {
+  if (event.target.id !== "askForm") return;
+  event.preventDefault();
+  if (busy) return;
+  const question = $("#askField").value.trim();
+  if (question.length < 2 || question.length > 280) {
+    toast("请输入 2 到 280 个字的课程问题。");
+    return;
+  }
+  act("consult", question);
+});
+document.addEventListener("input", (event) => {
+  if (event.target.id === "askField") draftQuestion = event.target.value;
+});
+
+;
+"use strict";
+const $ = (selector) => document.querySelector(selector);
+const view = $("#view"),
+  modal = $("#modal");
+const esc = (s) =>
+  String(s ?? "").replace(
+    /[&<>"']/g,
+    (ch) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        ch
+      ],
+  );
+const icon = (id) =>
+  '<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#' +
+  id +
+  '"/></svg>';
+const btn = (action, label, cls = "plain", value = "", extra = "") =>
+  '<button class="' +
+  cls +
+  '" data-do="' +
+  action +
+  '" data-key="' +
+  esc(value) +
+  '" ' +
+  extra +
+  ">" +
+  label +
+  "</button>";
+const row = (a, b) => '<div class="row">' + a + b + "</div>";
+let token,
+  course,
+  items = [],
+  chosen = -1,
+  pending = null,
+  busy = false,
+  timer,
+  hasLoaded = false;
+try {
+  token = localStorage.getItem("learntrace.classroom.sid");
+} catch {}
+if (!token || !/^[a-f0-9]{64}$/.test(token)) {
+  token = Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) =>
+    n.toString(16).padStart(2, "0"),
+  ).join("");
+  try {
+    localStorage.setItem("learntrace.classroom.sid", token);
+  } catch {}
+}
+function pop(title, html) {
+  $("#modalTitle").textContent = title;
+  $("#content").innerHTML = html;
+  modal.showModal();
+  modal.scrollTop = 0;
+}
+function toast(message) {
+  const el = $("#toast");
+  clearTimeout(timer);
+  el.textContent = message;
+  el.hidden = false;
+  timer = setTimeout(() => (el.hidden = true), 6500);
+}
+function loader(op, desc) {
+  $("#loading").hidden = !op;
+  $("#operation").textContent = op || "";
+  $("#progress").textContent = desc || "";
+}
+async function api(action, body = {}) {
+  let response;
+  try {
+    response = await classroomAPI("/api/" + action, {
+      method: "POST",
+      headers: { "X-LearnTrace": token, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    throw new Error("暂时连不上课堂服务，请稍候重试，或请演示者检查后端。");
+  }
+  const data = await response
+    .json()
+    .catch(() => ({ error: "服务暂时没有响应，请刷新后重试。" }));
+  if (!response.ok || data.error)
+    throw new Error(data.error || "操作失败，请重试。");
+  return data;
+}
+function header() {
+  $("#navigation").innerHTML =
+    (course
+      ? btn("home", icon("Layers") + "课程库") +
+        btn("history", icon("History") + "记录")
+      : "") + btn("about", icon("BrainCircuit") + "DeepSeek", "engine");
+}
+function home() {
+  course = null;
+  draftQuestion = "";
+  bookFilter = "pending";
+  header();
+  const demo = items.find((x) => x.demo);
+  const tiles = Array.from(
+    { length: 36 },
+    (_, i) =>
+      '<i class="' +
+      (i % 6 <= Math.floor(i / 6) ? "lit" : "") +
+      '" style="--v:' +
+      (0.48 + ((i * 17) % 8) * 0.07) +
+      '"></i>',
+  ).join("");
+  view.innerHTML =
+    '<div class="home"><div class="intro"><h1>课程练习</h1><p>从一道题开始，找出需要再学一遍的知识点。</p></div>' +
+    '<div class="choices"><section class="feature"><div class="art" aria-hidden="true"><div class="sheet base"></div><div class="sheet mid"></div><div class="sheet face">' +
+    tiles +
+    "</div></div>" +
+    '<div class="cover"><div class="eyebrow">' +
+    icon("GraduationCap") +
+    " 大语言模型 · 第 3、5、6 讲</div><h2>Transformer<br>随堂练习</h2>" +
+    "<p>自注意力、因果掩码、BERT、LoRA 与 KV 缓存</p>" +
+    '<div class="cta">' +
+    btn(
+      demo ? "open" : "demo",
+      icon("Play") + (demo ? "继续练习" : "开始练习"),
+      "white",
+      demo?.id,
+    ) +
+    "<span>" +
+    (demo ? "已答 " + demo.count + " 道主问题" : "4 道单选 · 1 道判断") +
+    "</span></div></div></section>" +
+    '<section class="card drop" id="drop"><div class="upload">' +
+    icon("Layers") +
+    "</div><h2>用自己的课件出题</h2><p>拖入 PPTX，自动提取知识点<br>并生成带页码的练习。</p>" +
+    btn("pick", "选择课件", "primary") +
+    "<small>文字版 .pptx · 25 MB 以内</small></section></div>" +
+    '<div class="recent">' +
+    row(
+      "<h2>" + icon("History") + " 最近学习</h2>",
+      btn("privacy", icon("CircleHelp") + " 数据说明"),
+    ) +
+    (!items.length
+      ? '<div class="blank">' +
+        icon("BookOpen") +
+        "<span>" +
+        (hasLoaded
+          ? "开始练习后，可在这里接着上次的进度学习。"
+          : "正在读取本浏览器的学习记录…") +
+        "</span></div>"
+      : items
+          .map(
+            (x) =>
+              '<div class="course">' +
+              btn(
+                "open",
+                '<span class="small-logo">' +
+                  icon(x.demo ? "BrainCircuit" : "BookOpen") +
+                  "</span><span>" +
+                  esc(x.title) +
+                  "<small>已答 " +
+                  x.count +
+                  " 道主问题 · " +
+                  {
+                    main: "练习中",
+                    probe: "待追问",
+                    need_probe: "待追问",
+                    feedback: "查看反馈",
+                  }[x.phase] +
+                  "</small></span>",
+                "entry",
+                x.id,
+              ) +
+              btn("remove", "移除", "plain", x.id) +
+              "</div>",
+          )
+          .join("")) +
+    "</div></div>";
+  const zone = $("#drop");
+  zone.ondragover = (e) => {
+    e.preventDefault();
+    zone.classList.add("hover");
+  };
+  zone.ondragleave = () => zone.classList.remove("hover");
+  zone.ondrop = (e) => {
+    e.preventDefault();
+    zone.classList.remove("hover");
+    read(e.dataTransfer.files[0]);
+  };
+}
+async function read(file) {
+  if (!file || busy) return;
+  if (!/\.pptx$/i.test(file.name))
+    return toast("请先把课件另存为 .pptx 再导入。");
+  busy = true;
+  loader("正在浏览器内读取课件", "只提取可见文字");
+  try {
+    const pages = await parsePptx(file);
+    const n = pages.reduce((sum, p) => sum + p.text.length, 0);
+    if (n < 25 || n > 180000)
+      throw new Error(
+        "可提取文字应在 25 到 18 万字之间，请检查课件或分章导入。",
+      );
+    pending = pages;
+    const count = pages.filter((p) => p.text.trim()).length;
+    pop(
+      "导入课件",
+      "<h3>" +
+        esc(file.name) +
+        "</h3><p>共 " +
+        pages.length +
+        " 页，提取到 " +
+        count +
+        " 页文字，共 " +
+        n +
+        ' 字。图片内容不参与出题。</p><div class="excerpt">' +
+        esc(pages.find((p) => p.text.trim()).text.slice(0, 155)) +
+        "</div><p>确认后，课件文字将通过临时 HTTPS 服务转发到课堂电脑并保存，相关摘录会发给 DeepSeek。请勿上传敏感材料。</p>" +
+        btn("import", "生成 5 道练习", "primary full"),
+    );
+  } catch (e) {
+    toast(e.message);
+  } finally {
+    busy = false;
+    loader();
+  }
+}
+$("#ppt").onchange = (e) => {
+  read(e.target.files[0]);
+  e.target.value = "";
+};
+const progress = (s, k) =>
+  s.counts[k] ? Math.round(100 * s.mastery[k]) + "%" : "未练";
+function graph(s) {
+  const depth = {},
+    groups = [];
+  for (const key of Object.keys(s.nodes)) {
+    const d = (depth[key] = Math.max(
+      0,
+      ...s.parents[key].map((x) => depth[x] + 1),
+    ));
+    (groups[d] ??= []).push(key);
+  }
+  return (
+    '<div id="graph"><svg id="lines" aria-hidden="true"></svg>' +
+    groups
+      .map(
+        (group) =>
+          '<div class="tier">' +
+          group
+            .map((key) => {
+              const cls =
+                s.result?.target === key || s.question?.skill === key
+                  ? " current"
+                  : s.result?.route.includes(key)
+                    ? " traced"
+                    : "";
+              return btn(
+                "skill",
+                esc(s.nodes[key]),
+                "node" + cls,
+                key,
+                'id="node' + key + '"',
+              );
+            })
+            .join("") +
+          "</div>",
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function draw() {
+  const graph = $("#graph");
+  if (!graph || !course) return;
+  const rect = graph.getBoundingClientRect(),
+    path = [];
+  for (const [key, parents] of Object.entries(course.parents)) {
+    for (const parent of parents) {
+      const a = $("#node" + parent).getBoundingClientRect(),
+        b = $("#node" + key).getBoundingClientRect();
+      const x = a.left - rect.left + a.width / 2,
+        y = a.bottom - rect.top,
+        u = b.left - rect.left + b.width / 2,
+        v = b.top - rect.top,
+        m = (y + v) / 2;
+      const route = course.result?.route || [];
+      const highlighted =
+        route.includes(key) && route[route.indexOf(key) + 1] === parent;
+      path.push(
+        '<path class="' +
+          (highlighted ? "traced" : "") +
+          '" d="M' +
+          x +
+          " " +
+          y +
+          " C" +
+          x +
+          " " +
+          m +
+          " " +
+          u +
+          " " +
+          m +
+          " " +
+          u +
+          " " +
+          v +
+          '"/>',
+      );
+    }
+  }
+  $("#lines").innerHTML = path.join("");
+}
+new ResizeObserver(draw).observe(view);
+function aside(s) {
+  return (
+    '<aside><div class="card panel"><h2>' +
+    icon("Waypoints") +
+    " 知识路径</h2>" +
+    graph(s) +
+    "<small>上方是先修知识，点选节点可专项练习。</small></div>" +
+    '<div class="card panel skills">' +
+    row(
+      "<h2>" + icon("ChartSpline") + " 掌握度估计</h2>",
+      btn("bkt", icon("Info"), "icon", "", 'aria-label="掌握度说明"'),
+    ) +
+    Object.keys(s.nodes)
+      .map((k) =>
+        btn(
+          "skill",
+          "<span>" +
+            esc(s.nodes[k]) +
+            '</span><span class="track"><i style="width:' +
+            (s.counts[k] ? s.mastery[k] * 100 : 0) +
+            '%"></i></span><b>' +
+            progress(s, k) +
+            "</b>",
+          "skill",
+          k,
+        ),
+      )
+      .join("") +
+    "</div></aside>"
+  );
+}
+function practice(s) {
+  const q = s.question;
+  if (!q)
+    return (
+      '<div class="pending"><h3>已经记录你的选择</h3><p>再做一道小题，看看是哪一步容易混淆。</p>' +
+      btn("probe", "生成追问", "primary") +
+      "</div>"
+    );
+  return (
+    '<div class="meta"><span class="tag">' +
+    (q.type === "judge" ? "判断题" : "单选题") +
+    "</span><span>" +
+    (s.phase === "probe"
+      ? "换个情境，再选一次"
+      : s.reviewOf
+        ? "第 " + s.reviewOf + " 题的变式复练"
+        : "第 " + s.round + " 道主问题") +
+    "</span></div><h3>" +
+    esc(q.stem) +
+    "</h3>" +
+    '<div class="answers">' +
+    q.options
+      .map((v, i) =>
+        btn(
+          "choose",
+          "<b>" +
+            String.fromCharCode(65 + i) +
+            "</b><span>" +
+            esc(v) +
+            "</span>",
+          "answer",
+          i,
+          'aria-pressed="' + (chosen === i) + '"',
+        ),
+      )
+      .join("") +
+    "</div>" +
+    btn(
+      "submit",
+      "提交答案",
+      "primary full",
+      "",
+      (chosen < 0 ? "disabled " : "") + 'id="submit"',
+    )
+  );
+}
+function review(a, s, showStem = true) {
+  return (
+    '<div class="review">' +
+    (showStem ? "<strong>" + esc(a.stem) + "</strong>" : "") +
+    '<p class="' +
+    (a.ok ? "ok" : "miss") +
+    '">' +
+    icon(a.ok ? "CircleCheck" : "CircleX") +
+    "你的选择 · " +
+    esc(a.answer) +
+    "</p>" +
+    (!a.ok
+      ? '<p class="ok">' +
+        icon("Check") +
+        "正确答案 · " +
+        esc(a.correct) +
+        "</p>"
+      : "") +
+    "<p>" +
+    esc(a.explain) +
+    '</p><div class="excerpt"><b>' +
+    icon("BookOpen") +
+    esc(s.refs[a.page]) +
+    (s.demo ? " · 课件摘要" : " · 原文") +
+    "</b>" +
+    esc(a.quote) +
+    "</div></div>"
+  );
+}
+function feedback(s) {
+  const r = s.result,
+    ok = s.answers[0].ok;
+  return (
+    '<div class="verdict ' +
+    (ok ? "ok" : "miss") +
+    '">' +
+    icon(ok ? "CircleCheck" : "ScanSearch") +
+    (ok ? "回答正确" : "错因诊断") +
+    "</div>" +
+    (s.reviewOf
+      ? '<div class="revisionNote">' +
+        icon("BookOpen") +
+        "第 " +
+        s.reviewOf +
+        " 题" +
+        (ok ? "已订正，变式题答对了。" : "仍在错题本中，可以稍后再练。") +
+        "</div>"
+      : "") +
+    (!ok ? "<h3>" + esc(r.title) + "</h3>" : "") +
+    '<div class="coach"><b>' +
+    icon("Sparkles") +
+    " 个性化讲解</b>" +
+    (s.note
+      ? "<p>" + esc(s.note) + "</p>"
+      : btn("explain", "获取讲解", "plain")) +
+    "</div>" +
+    s.answers
+      .map(
+        (a, i) =>
+          "<details " +
+          (!i ? "open" : "") +
+          "><summary>" +
+          (i ? "追问" : "主问题") +
+          " · " +
+          esc(s.nodes[a.skill]) +
+          "</summary>" +
+          review(a, s) +
+          "</details>",
+      )
+      .join("") +
+    (s.analysis
+      ? "<details><summary>为什么选这道追问？</summary><p>根据第一次错选，模型提出以下可能性，并预测每种情况下会选什么。</p>" +
+        s.analysis.candidates
+          .map(
+            (x) =>
+              "<p><b>" + esc(x.label) + "</b> · " + esc(x.prediction) + "</p>",
+          )
+          .join("") +
+        '<div class="excerpt"><b>另一道候选追问</b>' +
+        esc(s.analysis.alternatives[0].stem) +
+        "</div>" +
+        "<p>若每种错因同样可能，实际追问与候选追问的信息增益分别为 " +
+        s.analysis.gain.toFixed(2) +
+        " 和 " +
+        s.analysis.alternatives[0].gain.toFixed(2) +
+        " 比特。优先选择区分能力较强的题，平分时取第一题。</p></details>"
+      : "") +
+    (!ok
+      ? '<div class="route">' +
+        icon("Route") +
+        " 建议补练 · " +
+        r.route.map((k) => esc(s.nodes[k])).join(" / ") +
+        "</div>"
+      : "") +
+    btn(
+      "next",
+      !ok
+        ? "补练「" + esc(s.nodes[r.target]) + "」"
+        : s.done >= s.total
+          ? "再生成一组"
+          : "下一题",
+      "primary full",
+    )
+  );
+}
+function lessonView(s) {
+  const step = s.phase === "feedback" ? 2 : s.phase === "main" ? 0 : 1;
+  const steps = [
+    ["Pencil", "作答"],
+    ["ScanSearch", "错题追问"],
+    ["Lightbulb", "反馈"],
+  ]
+    .map(
+      ([ic, t], i) =>
+        '<span class="' +
+        (step === i ? "on" : "") +
+        '">' +
+        icon(ic) +
+        t +
+        "</span>",
+    )
+    .join("<i></i>");
+  return (
+    '<div class="layout"><section class="work card"><div class="steps">' +
+    steps +
+    '</div><div class="paper">' +
+    (s.phase === "feedback" ? feedback(s) : practice(s)) +
+    "</div></section>" +
+    aside(s) +
+    "</div>"
+  );
+}
+function render(s, mode = "learn", preserveChoice = false) {
+  if (!preserveChoice) chosen = -1;
+  course = s;
+  header();
+  const pages = {
+    learn: lessonView,
+    book: mistakeView,
+    report: reportView,
+    consult: consultView,
+  };
+  view.innerHTML =
+    '<div class="heading">' +
+    row(
+      "<h1>" + esc(s.title) + "</h1>",
+      "<small>已答 " + s.done + " / " + s.total + " 题</small>",
+    ) +
+    courseNav(s, mode) +
+    "</div>" +
+    pages[mode](s);
+  requestAnimationFrame(draw);
+  window.scrollTo(0, 0);
+}
+function about() {
+  const a = course?.activity;
+  const logs = a?.logs || course?.generation || [];
+  pop(
+    "关于 LearnTrace",
+    "<p>出题后，系统逐页核对引文，再单独调用 DeepSeek 隐去标准答案重新作答。复核结果一致的题目才会进入练习。</p><p>示例首批题来自第 3、5、6 讲的中文知识摘要，由 DeepSeek 生成后缓存。答错时，系统根据实际选择比较两道追问，选出其中一道。讲解也按本次作答生成。</p>" +
+      (logs.length
+        ? '<div class="excerpt"><b>' +
+          (a ? "本次课程最近调用" : "示例题生成记录") +
+          "</b>" +
+          esc(logs[0].model) +
+          " · " +
+          logs.length +
+          " 次请求 · " +
+          logs.reduce((n, l) => n + l.tokens, 0) +
+          " tokens</div>"
+        : "") +
+      "<p>模型可能出错，请结合课件核实结论。</p>" +
+      btn("privacy", "查看数据说明"),
+  );
+}
+const messages = {
+  retry: ["正在准备变式题", "保持原考点，换一个情境考查理解"],
+  consult: ["正在核对课件", "DeepSeek 正在检索相关片段并核实引文"],
+  demo: ["正在打开随堂练习", "首次准备题库时需要生成并复核题目"],
+  import: ["正在根据课件出题", "DeepSeek 正在提取知识点、命题并独立复核答案"],
+  probe: ["正在比较两道追问", "根据你的选择，挑一道更能区分错因的小题"],
+  explain: ["正在生成个性化讲解", "DeepSeek 正在结合你的选择与课件分析"],
+  next: ["正在准备下一题", "需要补练时会按知识点生成新题"],
+  focus: ["正在准备专项练习", "检查题库并按需生成新题"],
+};
+async function act(action, key) {
+  if (busy) return;
+  const s = course;
+  if (action === "tab") return render(s, key, true);
+  if (action === "downloadReport") return exportReport(s);
+  if (action === "filterBook") {
+    bookFilter = key;
+    return render(s, "book", true);
+  }
+  if (action === "suggest") {
+    draftQuestion = key;
+    const field = $("#askField");
+    field.value = key;
+    field.focus();
+    return;
+  }
+  if (action === "close") return modal.close();
+  if (action === "about") return about();
+  if (action === "pick") return $("#ppt").click();
+  if (action === "privacy")
+    return pop(
+      "数据说明",
+      "<p>本次课堂由 GitHub Pages 提供网页，问题与练习数据经 localhost.run 临时 HTTPS 服务转到演示电脑。网站通过此浏览器保存的随机标识区分学习记录。请勿在公共设备留下课件。清除网站数据后将无法再从这里找回记录。</p><p>在浏览器内解压 PPTX，确认后网站保存提取文字、练习进度、错题和最近 8 次问答。出题、讲解与答疑会将相关片段、选择或问题发给 DeepSeek 官方 API。请仅使用允许分享的课件。</p><p>在课程库选择“移除”可删除该课在本站的记录。</p>",
+    );
+  if (action === "bkt")
+    return pop(
+      "掌握度如何计算",
+      "<p>贝叶斯知识追踪会根据答题记录更新每个知识点。初始概率为 50%，四选一和判断题的猜对率分别按 25% 和 50% 估计，失误率和学习率均设为 10%。</p><p>这些是尚未用班级数据校准的估计值，不能当成考试成绩。</p>",
+    );
+  if (action === "history")
+    return pop(
+      "练习记录",
+      s.history
+        .map(
+          (h) =>
+            "<details><summary>第 " +
+            h.round +
+            " 题 · " +
+            esc(s.nodes[h.answers[0].skill]) +
+            " · " +
+            (h.answers[0].ok ? "答对" : "已追问") +
+            "</summary>" +
+            (h.note ? "<p>" + esc(h.note) + "</p>" : "") +
+            h.answers.map((a) => review(a, s)).join("") +
+            "</details>",
+        )
+        .join("") || "<p>完成一轮练习后可在这里回顾。</p>",
+    );
+  if (action === "remove")
+    return pop(
+      "移除这门课程？",
+      "<p>本次课程的课件文字和答题记录会一起删除，无法恢复。</p>" +
+        btn("delete", "确认移除", "primary full", key),
+    );
+  if (action === "skill")
+    return pop(
+      s.nodes[key],
+      "<p>" +
+        esc(s.refs[s.sources[key]]) +
+        " · 已作答 " +
+        s.counts[key] +
+        " 次 · " +
+        progress(s, key) +
+        "</p><p>先修知识 · " +
+        (s.parents[key].map((k) => esc(s.nodes[k])).join("、") || "无") +
+        "</p>" +
+        (["main", "feedback"].includes(s.phase)
+          ? btn("focus", "练习这个知识点", "primary full", key)
+          : "<p>请先完成本轮追问。</p>"),
+    );
+  if (action === "choose") {
+    chosen = Number(key);
+    document
+      .querySelectorAll(".answer")
+      .forEach((b, i) => b.setAttribute("aria-pressed", String(i === chosen)));
+    $("#submit").disabled = false;
+    return;
+  }
+  modal.close();
+  busy = true;
+  $("#toast").hidden = true;
+  const send = async (action, extra = {}) => {
+    loader(...(messages[action] || ["正在读取进度", ""]));
+    const data = await api(action, {
+      id: course?.id,
+      rev: course?.rev,
+      ...extra,
+    });
+    if (action === "consult") {
+      draftQuestion = "";
+      render(data, "consult", true);
+      $("#qaResults")?.scrollIntoView({ block: "nearest" });
+    } else render(data);
+  };
+  try {
+    if (action === "home" || action === "delete") {
+      const data = await api(action === "home" ? "list" : "delete", {
+        id: key,
+      });
+      items = data.items;
+      hasLoaded = true;
+      home();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (action === "import") {
+      await send("import", { pages: pending });
+      pending = null;
+    } else if (action === "open") await send("open", { id: key });
+    else if (action === "retry") await send("retry", { round: Number(key) });
+    else if (action === "consult") {
+      await send("consult", { question: key });
+      return;
+    } else if (action === "submit") await send("answer", { index: chosen });
+    else if (action === "focus") await send("focus", { skill: key });
+    else await send(action);
+    if (course.phase === "need_probe") await send("probe");
+    if (course.phase === "feedback" && !course.note && action !== "explain")
+      await send("explain");
+  } catch (e) {
+    if (action === "import" && pending) {
+      pop(
+        "课件已保留在本页",
+        "<p>" +
+          esc(e.message) +
+          "</p>" +
+          btn("import", "重新生成", "primary full"),
+      );
+    } else toast(e.message);
+  } finally {
+    busy = false;
+    loader();
+  }
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-do]");
+  if (b) act(b.dataset.do, b.dataset.key);
+});
+home();
+api("list")
+  .then((data) => {
+    items = data.items;
+    hasLoaded = true;
+    if (!course) home();
+  })
+  .catch((e) => {
+    hasLoaded = true;
+    if (!course) home();
+    toast(e.message);
+  });
+</script></body>
+</html>
